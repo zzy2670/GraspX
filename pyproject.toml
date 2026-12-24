@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "graspx"
+version = "4.0.0"
+description = "Design checks and task simulation for a rack-to-arm warehouse station"
+readme = "README.en.md"
+requires-python = ">=3.10"
+license = {file = "LICENSE"}
+
+[project.scripts]
+graspx = "graspx.cli:main"
+
+[project.optional-dependencies]
+media = ["numpy", "matplotlib>=3.7", "Pillow>=10"]
+
+[tool.setuptools.packages.find]
+where = ["src"]

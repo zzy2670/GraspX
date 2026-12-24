@@ -1,0 +1,9 @@
+approved,trace,retries,moves,cycle_s,jobs_per_h,inventory_commit
+False,confirmed,0,0,3.0,1200.0,True
+False,vacuum_loss > re-image > replan + retry > confirmed,1,0,5.0,720.0,True
+False,tactile_loss > re-image > replan + retry > vacuum_loss > re-image > replan + retry > confirmed,2,0,7.0,514.2857142857143,True
+True,blocked > re-image > relocate + rescan > replan + retry > confirmed,1,1,6.0,600.0,True
+True,vacuum_loss > re-image > replan + retry > blocked > re-image > relocate + rescan > replan + retry > confirmed,2,1,8.0,450.0,True
+False,blocked > handoff,0,0,3.0,1200.0,False
+True,blocked > re-image > relocate + rescan > replan + retry > blocked > handoff,1,1,6.0,600.0,False
+False,vacuum_loss > re-image > replan + retry > vacuum_loss > re-image > replan + retry > vacuum_loss > handoff,2,0,7.0,514.2857142857143,False

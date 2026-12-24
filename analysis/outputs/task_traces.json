@@ -1,0 +1,3362 @@
+[
+  {
+    "sku": "A1",
+    "tier": 1,
+    "iteration": 0,
+    "task": "outbound_pick",
+    "category": 1,
+    "attempts": [
+      {
+        "route": "RGB-D point cloud",
+        "yaw_deg": 0,
+        "tool": "jaw",
+        "event": "confirmed"
+      }
+    ],
+    "transfers": [
+      {
+        "order_id": "A1",
+        "kind": "outbound_pick",
+        "sku": "A1",
+        "source": "rack-1",
+        "destination": "order"
+      }
+    ],
+    "approved": false,
+    "trace": "confirmed",
+    "retries": 0,
+    "moves": 0,
+    "cycle_s": 3.0,
+    "jobs_per_h": 1200.0,
+    "inventory_commit": true
+  },
+  {
+    "sku": "A2",
+    "tier": 2,
+    "iteration": 0,
+    "task": "outbound_pick",
+    "category": 1,
+    "attempts": [
+      {
+        "route": "RGB-D point cloud",
+        "yaw_deg": 0,
+        "tool": "jaw",
+        "event": "confirmed"
+      }
+    ],
+    "transfers": [
+      {
+        "order_id": "A2",
+        "kind": "outbound_pick",
+        "sku": "A2",
+        "source": "rack-2",
+        "destination": "order"
+      }
+    ],
+    "approved": false,
+    "trace": "confirmed",
+    "retries": 0,
+    "moves": 0,
+    "cycle_s": 3.0,
+    "jobs_per_h": 1200.0,
+    "inventory_commit": true
+  },
+  {
+    "sku": "A3",
+    "tier": 3,
+    "iteration": 0,
+    "task": "outbound_pick",
+    "category": 1,
+    "attempts": [
+      {
+        "route": "RGB-D point cloud",
+        "yaw_deg": null,
+        "tool": "jaw",
+        "event": "blocked"
+      }
+    ],
+    "transfers": [],
+    "approved": false,
+    "trace": "blocked > handoff",
+    "retries": 0,
+    "moves": 0,
+    "cycle_s": 3.0,
+    "jobs_per_h": 1200.0,
+    "inventory_commit": false
+  },
+  {
+    "sku": "A4",
+    "tier": 2,
+    "iteration": 0,
+    "task": "outbound_pick",
+    "category": 1,
+    "attempts": [
+      {
+        "route": "RGB-D point cloud",
+        "yaw_deg": 0,
+        "tool": "jaw",
+        "event": "slip"
+      }
+    ],
+    "transfers": [],
+    "approved": false,
+    "trace": "slip > handoff",
+    "retries": 0,
+    "moves": 0,
+    "cycle_s": 3.0,
+    "jobs_per_h": 1200.0,
+    "inventory_commit": false
+  },
+  {
+    "sku": "A5",
+    "tier": 1,
+    "iteration": 0,
+    "task": "outbound_pick",
+    "category": 1,
+    "attempts": [
+      {
+        "route": "RGB-D point cloud",
+        "yaw_deg": null,
+        "tool": "jaw",
+        "event": "no_contact"
+      }
+    ],
+    "transfers": [],
+    "approved": true,
+    "trace": "no_contact > handoff",
+    "retries": 0,
+    "moves": 0,
+    "cycle_s": 3.0,
+    "jobs_per_h": 1200.0,
+    "inventory_commit": false
+  },
+  {
+    "sku": "B1",
+    "tier": 2,
+    "iteration": 0,
+    "task": "outbound_pick",
+    "category": 2,
+    "attempts": [
+      {
+        "route": "RGB-D point cloud",
+        "yaw_deg": 0,
+        "tool": "jaw",
+        "event": "confirmed"
+      }
+    ],
+    "transfers": [
+      {
+        "order_id": "B1",
+        "kind": "outbound_pick",
+        "sku": "B1",
+        "source": "rack-2",
+        "destination": "order"
+      }
+    ],
+    "approved": false,
+    "trace": "confirmed",
+    "retries": 0,
+    "moves": 0,
+    "cycle_s": 3.0,
+    "jobs_per_h": 1200.0,
+    "inventory_commit": true
+  },
+  {
+    "sku": "B2",
+    "tier": 3,
+    "iteration": 0,
+    "task": "outbound_pick",
+    "category": 2,
+    "attempts": [
+      {
+        "route": "RGB-D point cloud",
+        "yaw_deg": null,
+        "tool": "jaw",
+        "event": "blocked"
+      }
+    ],
+    "transfers": [],
+    "approved": false,
+    "trace": "blocked > handoff",
+    "retries": 0,
+    "moves": 0,
+    "cycle_s": 3.0,
+    "jobs_per_h": 1200.0,
+    "inventory_commit": false
+  },
+  {
+    "sku": "B3",
+    "tier": 1,
+    "iteration": 0,
+    "task": "outbound_pick",
+    "category": 2,
+    "attempts": [
+      {
+        "route": "no_depth",
+        "yaw_deg": null,
+        "tool": "jaw",
+        "event": "no_depth"
+      }
+    ],
+    "transfers": [],
+    "approved": false,
+    "trace": "no_depth > handoff",
+    "retries": 0,
+    "moves": 0,
+    "cycle_s": 3.0,
+    "jobs_per_h": 1200.0,
+    "inventory_commit": false
+  },
+  {
+    "sku": "B4",
+    "tier": 2,
+    "iteration": 0,
+    "task": "outbound_pick",
+    "category": 2,
+    "attempts": [
+      {
+        "route": "RGB-D point cloud",
+        "yaw_deg": 0,
+        "tool": "jaw",
+        "event": "no_contact"
+      }
+    ],
+    "transfers": [],
+    "approved": false,
+    "trace": "no_contact > handoff",
+    "retries": 0,
+    "moves": 0,
+    "cycle_s": 3.0,
+    "jobs_per_h": 1200.0,
+    "inventory_commit": false
+  },
+  {
+    "sku": "B5",
+    "tier": 3,
+    "iteration": 0,
+    "task": "outbound_pick",
+    "category": 2,
+    "attempts": [
+      {
+        "route": "RGB-D point cloud",
+        "yaw_deg": 0,
+        "tool": "jaw",
+        "event": "no_contact"
+      }
+    ],
+    "transfers": [],
+    "approved": false,
+    "trace": "no_contact > handoff",
+    "retries": 0,
+    "moves": 0,
+    "cycle_s": 3.0,
+    "jobs_per_h": 1200.0,
+    "inventory_commit": false
+  },
+  {
+    "sku": "C1",
+    "tier": 1,
+    "iteration": 0,
+    "task": "outbound_pick",
+    "category": 3,
+    "attempts": [
+      {
+        "route": "RGB-D point cloud",
+        "yaw_deg": 0,
+        "tool": "jaw",
+        "event": "no_contact"
+      }
+    ],
+    "transfers": [],
+    "approved": false,
+    "trace": "no_contact > handoff",
+    "retries": 0,
+    "moves": 0,
+    "cycle_s": 3.0,
+    "jobs_per_h": 1200.0,
+    "inventory_commit": false
+  },
+  {
+    "sku": "C2",
+    "tier": 2,
+    "iteration": 0,
+    "task": "outbound_pick",
+    "category": 3,
+    "attempts": [
+      {
+        "route": "RGB-D point cloud",
+        "yaw_deg": null,
+        "tool": "jaw",
+        "event": "no_contact"
+      }
+    ],
+    "transfers": [],
+    "approved": false,
+    "trace": "no_contact > handoff",
+    "retries": 0,
+    "moves": 0,
+    "cycle_s": 3.0,
+    "jobs_per_h": 1200.0,
+    "inventory_commit": false
+  },
+  {
+    "sku": "C3",
+    "tier": 3,
+    "iteration": 0,
+    "task": "outbound_pick",
+    "category": 3,
+    "attempts": [
+      {
+        "route": "RGB-D point cloud",
+        "yaw_deg": null,
+        "tool": "jaw",
+        "event": "no_contact"
+      }
+    ],
+    "transfers": [],
+    "approved": true,
+    "trace": "no_contact > handoff",
+    "retries": 0,
+    "moves": 0,
+    "cycle_s": 3.0,
+    "jobs_per_h": 1200.0,
+    "inventory_commit": false
+  },
+  {
+    "sku": "C4",
+    "tier": 1,
+    "iteration": 0,
+    "task": "outbound_pick",
+    "category": 3,
+    "attempts": [
+      {
+        "route": "RGB-D point cloud",
+        "yaw_deg": 0,
+        "tool": "jaw",
+        "event": "no_contact"
+      }
+    ],
+    "transfers": [],
+    "approved": false,
+    "trace": "no_contact > handoff",
+    "retries": 0,
+    "moves": 0,
+    "cycle_s": 3.0,
+    "jobs_per_h": 1200.0,
+    "inventory_commit": false
+  },
+  {
+    "sku": "C5",
+    "tier": 2,
+    "iteration": 0,
+    "task": "outbound_pick",
+    "category": 3,
+    "attempts": [
+      {
+        "route": "RGB-D point cloud",
+        "yaw_deg": 0,
+        "tool": "jaw",
+        "event": "no_contact"
+      }
+    ],
+    "transfers": [],
+    "approved": false,
+    "trace": "no_contact > handoff",
+    "retries": 0,
+    "moves": 0,
+    "cycle_s": 3.0,
+    "jobs_per_h": 1200.0,
+    "inventory_commit": false
+  },
+  {
+    "sku": "D1",
+    "tier": 3,
+    "iteration": 0,
+    "task": "outbound_pick",
+    "category": 4,
+    "attempts": [
+      {
+        "route": "no_depth",
+        "yaw_deg": 0,
+        "tool": "jaw",
+        "event": "no_depth"
+      }
+    ],
+    "transfers": [],
+    "approved": false,
+    "trace": "no_depth > handoff",
+    "retries": 0,
+    "moves": 0,
+    "cycle_s": 3.0,
+    "jobs_per_h": 1200.0,
+    "inventory_commit": false
+  },
+  {
+    "sku": "D2",
+    "tier": 1,
+    "iteration": 0,
+    "task": "outbound_pick",
+    "category": 4,
+    "attempts": [
+      {
+        "route": "no_depth",
+        "yaw_deg": null,
+        "tool": "jaw",
+        "event": "no_depth"
+      }
+    ],
+    "transfers": [],
+    "approved": false,
+    "trace": "no_depth > handoff",
+    "retries": 0,
+    "moves": 0,
+    "cycle_s": 3.0,
+    "jobs_per_h": 1200.0,
+    "inventory_commit": false
+  },
+  {
+    "sku": "D3",
+    "tier": 2,
+    "iteration": 0,
+    "task": "outbound_pick",
+    "category": 4,
+    "attempts": [
+      {
+        "route": "no_depth",
+        "yaw_deg": 0,
+        "tool": "jaw",
+        "event": "no_depth"
+      }
+    ],
+    "transfers": [],
+    "approved": false,
+    "trace": "no_depth > handoff",
+    "retries": 0,
+    "moves": 0,
+    "cycle_s": 3.0,
+    "jobs_per_h": 1200.0,
+    "inventory_commit": false
+  },
+  {
+    "sku": "D4",
+    "tier": 3,
+    "iteration": 0,
+    "task": "outbound_pick",
+    "category": 4,
+    "attempts": [
+      {
+        "route": "no_depth",
+        "yaw_deg": 0,
+        "tool": "jaw",
+        "event": "no_depth"
+      }
+    ],
+    "transfers": [],
+    "approved": false,
+    "trace": "no_depth > handoff",
+    "retries": 0,
+    "moves": 0,
+    "cycle_s": 3.0,
+    "jobs_per_h": 1200.0,
+    "inventory_commit": false
+  },
+  {
+    "sku": "D5",
+    "tier": 4,
+    "iteration": 0,
+    "task": "outbound_pick",
+    "category": 4,
+    "attempts": [
+      {
+        "route": "no_depth",
+        "yaw_deg": null,
+        "tool": "jaw",
+        "event": "no_depth"
+      }
+    ],
+    "transfers": [],
+    "approved": false,
+    "trace": "no_depth > handoff",
+    "retries": 0,
+    "moves": 0,
+    "cycle_s": 3.0,
+    "jobs_per_h": 1200.0,
+    "inventory_commit": false
+  },
+  {
+    "sku": "E1",
+    "tier": 1,
+    "iteration": 0,
+    "task": "outbound_pick",
+    "category": 5,
+    "attempts": [
+      {
+        "route": "no_depth",
+        "yaw_deg": 0,
+        "tool": "jaw",
+        "event": "no_depth"
+      }
+    ],
+    "transfers": [],
+    "approved": false,
+    "trace": "no_depth > handoff",
+    "retries": 0,
+    "moves": 0,
+    "cycle_s": 3.0,
+    "jobs_per_h": 1200.0,
+    "inventory_commit": false
+  },
+  {
+    "sku": "E2",
+    "tier": 3,
+    "iteration": 0,
+    "task": "outbound_pick",
+    "category": 5,
+    "attempts": [
+      {
+        "route": "no_depth",
+        "yaw_deg": 0,
+        "tool": "jaw",
+        "event": "no_depth"
+      }
+    ],
+    "transfers": [],
+    "approved": false,
+    "trace": "no_depth > handoff",
+    "retries": 0,
+    "moves": 0,
+    "cycle_s": 3.0,
+    "jobs_per_h": 1200.0,
+    "inventory_commit": false
+  },
+  {
+    "sku": "E3",
+    "tier": 2,
+    "iteration": 0,
+    "task": "outbound_pick",
+    "category": 5,
+    "attempts": [
+      {
+        "route": "no_depth",
+        "yaw_deg": null,
+        "tool": "jaw",
+        "event": "no_depth"
+      }
+    ],
+    "transfers": [],
+    "approved": true,
+    "trace": "no_depth > handoff",
+    "retries": 0,
+    "moves": 0,
+    "cycle_s": 3.0,
+    "jobs_per_h": 1200.0,
+    "inventory_commit": false
+  },
+  {
+    "sku": "E4",
+    "tier": 1,
+    "iteration": 0,
+    "task": "outbound_pick",
+    "category": 5,
+    "attempts": [
+      {
+        "route": "no_depth",
+        "yaw_deg": 0,
+        "tool": "jaw",
+        "event": "no_depth"
+      }
+    ],
+    "transfers": [],
+    "approved": false,
+    "trace": "no_depth > handoff",
+    "retries": 0,
+    "moves": 0,
+    "cycle_s": 3.0,
+    "jobs_per_h": 1200.0,
+    "inventory_commit": false
+  },
+  {
+    "sku": "E5",
+    "tier": 2,
+    "iteration": 0,
+    "task": "outbound_pick",
+    "category": 5,
+    "attempts": [
+      {
+        "route": "no_depth",
+        "yaw_deg": null,
+        "tool": "jaw",
+        "event": "no_depth"
+      }
+    ],
+    "transfers": [],
+    "approved": false,
+    "trace": "no_depth > handoff",
+    "retries": 0,
+    "moves": 0,
+    "cycle_s": 3.0,
+    "jobs_per_h": 1200.0,
+    "inventory_commit": false
+  },
+  {
+    "sku": "A1",
+    "tier": 1,
+    "iteration": 1,
+    "task": "outbound_pick",
+    "category": 1,
+    "attempts": [
+      {
+        "route": "RGB-D point cloud",
+        "yaw_deg": 0,
+        "tool": "jaw",
+        "event": "confirmed"
+      }
+    ],
+    "transfers": [
+      {
+        "order_id": "A1",
+        "kind": "outbound_pick",
+        "sku": "A1",
+        "source": "rack-1",
+        "destination": "order"
+      }
+    ],
+    "approved": false,
+    "trace": "confirmed",
+    "retries": 0,
+    "moves": 0,
+    "cycle_s": 3.0,
+    "jobs_per_h": 1200.0,
+    "inventory_commit": true
+  },
+  {
+    "sku": "A2",
+    "tier": 2,
+    "iteration": 1,
+    "task": "outbound_pick",
+    "category": 1,
+    "attempts": [
+      {
+        "route": "RGB-D point cloud",
+        "yaw_deg": 0,
+        "tool": "jaw",
+        "event": "confirmed"
+      }
+    ],
+    "transfers": [
+      {
+        "order_id": "A2",
+        "kind": "outbound_pick",
+        "sku": "A2",
+        "source": "rack-2",
+        "destination": "order"
+      }
+    ],
+    "approved": false,
+    "trace": "confirmed",
+    "retries": 0,
+    "moves": 0,
+    "cycle_s": 3.0,
+    "jobs_per_h": 1200.0,
+    "inventory_commit": true
+  },
+  {
+    "sku": "A3",
+    "tier": 3,
+    "iteration": 1,
+    "task": "outbound_pick",
+    "category": 1,
+    "attempts": [
+      {
+        "route": "RGB-D point cloud",
+        "yaw_deg": -30,
+        "tool": "jaw",
+        "event": "confirmed"
+      }
+    ],
+    "transfers": [
+      {
+        "order_id": "A3",
+        "kind": "outbound_pick",
+        "sku": "A3",
+        "source": "rack-3",
+        "destination": "order"
+      }
+    ],
+    "approved": false,
+    "trace": "confirmed",
+    "retries": 0,
+    "moves": 0,
+    "cycle_s": 3.0,
+    "jobs_per_h": 1200.0,
+    "inventory_commit": true
+  },
+  {
+    "sku": "A4",
+    "tier": 2,
+    "iteration": 1,
+    "task": "outbound_pick",
+    "category": 1,
+    "attempts": [
+      {
+        "route": "RGB-D point cloud",
+        "yaw_deg": 0,
+        "tool": "jaw",
+        "event": "slip"
+      }
+    ],
+    "transfers": [],
+    "approved": false,
+    "trace": "slip > handoff",
+    "retries": 0,
+    "moves": 0,
+    "cycle_s": 3.0,
+    "jobs_per_h": 1200.0,
+    "inventory_commit": false
+  },
+  {
+    "sku": "A5",
+    "tier": 1,
+    "iteration": 1,
+    "task": "outbound_pick",
+    "category": 1,
+    "attempts": [
+      {
+        "route": "RGB-D point cloud",
+        "yaw_deg": null,
+        "tool": "jaw",
+        "event": "no_contact"
+      }
+    ],
+    "transfers": [],
+    "approved": true,
+    "trace": "no_contact > handoff",
+    "retries": 0,
+    "moves": 0,
+    "cycle_s": 3.0,
+    "jobs_per_h": 1200.0,
+    "inventory_commit": false
+  },
+  {
+    "sku": "B1",
+    "tier": 2,
+    "iteration": 1,
+    "task": "outbound_pick",
+    "category": 2,
+    "attempts": [
+      {
+        "route": "RGB-D point cloud",
+        "yaw_deg": 0,
+        "tool": "jaw",
+        "event": "confirmed"
+      }
+    ],
+    "transfers": [
+      {
+        "order_id": "B1",
+        "kind": "outbound_pick",
+        "sku": "B1",
+        "source": "rack-2",
+        "destination": "order"
+      }
+    ],
+    "approved": false,
+    "trace": "confirmed",
+    "retries": 0,
+    "moves": 0,
+    "cycle_s": 3.0,
+    "jobs_per_h": 1200.0,
+    "inventory_commit": true
+  },
+  {
+    "sku": "B2",
+    "tier": 3,
+    "iteration": 1,
+    "task": "outbound_pick",
+    "category": 2,
+    "attempts": [
+      {
+        "route": "RGB-D point cloud",
+        "yaw_deg": -30,
+        "tool": "jaw",
+        "event": "confirmed"
+      }
+    ],
+    "transfers": [
+      {
+        "order_id": "B2",
+        "kind": "outbound_pick",
+        "sku": "B2",
+        "source": "rack-3",
+        "destination": "order"
+      }
+    ],
+    "approved": false,
+    "trace": "confirmed",
+    "retries": 0,
+    "moves": 0,
+    "cycle_s": 3.0,
+    "jobs_per_h": 1200.0,
+    "inventory_commit": true
+  },
+  {
+    "sku": "B3",
+    "tier": 1,
+    "iteration": 1,
+    "task": "outbound_pick",
+    "category": 2,
+    "attempts": [
+      {
+        "route": "no_depth",
+        "yaw_deg": -30,
+        "tool": "jaw",
+        "event": "no_depth"
+      }
+    ],
+    "transfers": [],
+    "approved": false,
+    "trace": "no_depth > handoff",
+    "retries": 0,
+    "moves": 0,
+    "cycle_s": 3.0,
+    "jobs_per_h": 1200.0,
+    "inventory_commit": false
+  },
+  {
+    "sku": "B4",
+    "tier": 2,
+    "iteration": 1,
+    "task": "outbound_pick",
+    "category": 2,
+    "attempts": [
+      {
+        "route": "RGB-D point cloud",
+        "yaw_deg": 0,
+        "tool": "jaw",
+        "event": "no_contact"
+      }
+    ],
+    "transfers": [],
+    "approved": false,
+    "trace": "no_contact > handoff",
+    "retries": 0,
+    "moves": 0,
+    "cycle_s": 3.0,
+    "jobs_per_h": 1200.0,
+    "inventory_commit": false
+  },
+  {
+    "sku": "B5",
+    "tier": 3,
+    "iteration": 1,
+    "task": "outbound_pick",
+    "category": 2,
+    "attempts": [
+      {
+        "route": "RGB-D point cloud",
+        "yaw_deg": 0,
+        "tool": "jaw",
+        "event": "no_contact"
+      }
+    ],
+    "transfers": [],
+    "approved": false,
+    "trace": "no_contact > handoff",
+    "retries": 0,
+    "moves": 0,
+    "cycle_s": 3.0,
+    "jobs_per_h": 1200.0,
+    "inventory_commit": false
+  },
+  {
+    "sku": "C1",
+    "tier": 1,
+    "iteration": 1,
+    "task": "outbound_pick",
+    "category": 3,
+    "attempts": [
+      {
+        "route": "RGB-D point cloud",
+        "yaw_deg": 0,
+        "tool": "jaw",
+        "event": "no_contact"
+      }
+    ],
+    "transfers": [],
+    "approved": false,
+    "trace": "no_contact > handoff",
+    "retries": 0,
+    "moves": 0,
+    "cycle_s": 3.0,
+    "jobs_per_h": 1200.0,
+    "inventory_commit": false
+  },
+  {
+    "sku": "C2",
+    "tier": 2,
+    "iteration": 1,
+    "task": "outbound_pick",
+    "category": 3,
+    "attempts": [
+      {
+        "route": "RGB-D point cloud",
+        "yaw_deg": -30,
+        "tool": "jaw",
+        "event": "no_contact"
+      }
+    ],
+    "transfers": [],
+    "approved": false,
+    "trace": "no_contact > handoff",
+    "retries": 0,
+    "moves": 0,
+    "cycle_s": 3.0,
+    "jobs_per_h": 1200.0,
+    "inventory_commit": false
+  },
+  {
+    "sku": "C3",
+    "tier": 3,
+    "iteration": 1,
+    "task": "outbound_pick",
+    "category": 3,
+    "attempts": [
+      {
+        "route": "RGB-D point cloud",
+        "yaw_deg": null,
+        "tool": "jaw",
+        "event": "no_contact"
+      }
+    ],
+    "transfers": [],
+    "approved": true,
+    "trace": "no_contact > handoff",
+    "retries": 0,
+    "moves": 0,
+    "cycle_s": 3.0,
+    "jobs_per_h": 1200.0,
+    "inventory_commit": false
+  },
+  {
+    "sku": "C4",
+    "tier": 1,
+    "iteration": 1,
+    "task": "outbound_pick",
+    "category": 3,
+    "attempts": [
+      {
+        "route": "RGB-D point cloud",
+        "yaw_deg": 0,
+        "tool": "jaw",
+        "event": "no_contact"
+      }
+    ],
+    "transfers": [],
+    "approved": false,
+    "trace": "no_contact > handoff",
+    "retries": 0,
+    "moves": 0,
+    "cycle_s": 3.0,
+    "jobs_per_h": 1200.0,
+    "inventory_commit": false
+  },
+  {
+    "sku": "C5",
+    "tier": 2,
+    "iteration": 1,
+    "task": "outbound_pick",
+    "category": 3,
+    "attempts": [
+      {
+        "route": "RGB-D point cloud",
+        "yaw_deg": 0,
+        "tool": "jaw",
+        "event": "no_contact"
+      }
+    ],
+    "transfers": [],
+    "approved": false,
+    "trace": "no_contact > handoff",
+    "retries": 0,
+    "moves": 0,
+    "cycle_s": 3.0,
+    "jobs_per_h": 1200.0,
+    "inventory_commit": false
+  },
+  {
+    "sku": "D1",
+    "tier": 3,
+    "iteration": 1,
+    "task": "outbound_pick",
+    "category": 4,
+    "attempts": [
+      {
+        "route": "no_depth",
+        "yaw_deg": 0,
+        "tool": "jaw",
+        "event": "no_depth"
+      }
+    ],
+    "transfers": [],
+    "approved": false,
+    "trace": "no_depth > handoff",
+    "retries": 0,
+    "moves": 0,
+    "cycle_s": 3.0,
+    "jobs_per_h": 1200.0,
+    "inventory_commit": false
+  },
+  {
+    "sku": "D2",
+    "tier": 1,
+    "iteration": 1,
+    "task": "outbound_pick",
+    "category": 4,
+    "attempts": [
+      {
+        "route": "no_depth",
+        "yaw_deg": -30,
+        "tool": "jaw",
+        "event": "no_depth"
+      }
+    ],
+    "transfers": [],
+    "approved": false,
+    "trace": "no_depth > handoff",
+    "retries": 0,
+    "moves": 0,
+    "cycle_s": 3.0,
+    "jobs_per_h": 1200.0,
+    "inventory_commit": false
+  },
+  {
+    "sku": "D3",
+    "tier": 2,
+    "iteration": 1,
+    "task": "outbound_pick",
+    "category": 4,
+    "attempts": [
+      {
+        "route": "no_depth",
+        "yaw_deg": 0,
+        "tool": "jaw",
+        "event": "no_depth"
+      }
+    ],
+    "transfers": [],
+    "approved": false,
+    "trace": "no_depth > handoff",
+    "retries": 0,
+    "moves": 0,
+    "cycle_s": 3.0,
+    "jobs_per_h": 1200.0,
+    "inventory_commit": false
+  },
+  {
+    "sku": "D4",
+    "tier": 3,
+    "iteration": 1,
+    "task": "outbound_pick",
+    "category": 4,
+    "attempts": [
+      {
+        "route": "no_depth",
+        "yaw_deg": 0,
+        "tool": "jaw",
+        "event": "no_depth"
+      }
+    ],
+    "transfers": [],
+    "approved": false,
+    "trace": "no_depth > handoff",
+    "retries": 0,
+    "moves": 0,
+    "cycle_s": 3.0,
+    "jobs_per_h": 1200.0,
+    "inventory_commit": false
+  },
+  {
+    "sku": "D5",
+    "tier": 4,
+    "iteration": 1,
+    "task": "outbound_pick",
+    "category": 4,
+    "attempts": [
+      {
+        "route": "no_depth",
+        "yaw_deg": null,
+        "tool": "jaw",
+        "event": "no_depth"
+      }
+    ],
+    "transfers": [],
+    "approved": false,
+    "trace": "no_depth > handoff",
+    "retries": 0,
+    "moves": 0,
+    "cycle_s": 3.0,
+    "jobs_per_h": 1200.0,
+    "inventory_commit": false
+  },
+  {
+    "sku": "E1",
+    "tier": 1,
+    "iteration": 1,
+    "task": "outbound_pick",
+    "category": 5,
+    "attempts": [
+      {
+        "route": "no_depth",
+        "yaw_deg": 0,
+        "tool": "jaw",
+        "event": "no_depth"
+      }
+    ],
+    "transfers": [],
+    "approved": false,
+    "trace": "no_depth > handoff",
+    "retries": 0,
+    "moves": 0,
+    "cycle_s": 3.0,
+    "jobs_per_h": 1200.0,
+    "inventory_commit": false
+  },
+  {
+    "sku": "E2",
+    "tier": 3,
+    "iteration": 1,
+    "task": "outbound_pick",
+    "category": 5,
+    "attempts": [
+      {
+        "route": "no_depth",
+        "yaw_deg": 0,
+        "tool": "jaw",
+        "event": "no_depth"
+      }
+    ],
+    "transfers": [],
+    "approved": false,
+    "trace": "no_depth > handoff",
+    "retries": 0,
+    "moves": 0,
+    "cycle_s": 3.0,
+    "jobs_per_h": 1200.0,
+    "inventory_commit": false
+  },
+  {
+    "sku": "E3",
+    "tier": 2,
+    "iteration": 1,
+    "task": "outbound_pick",
+    "category": 5,
+    "attempts": [
+      {
+        "route": "no_depth",
+        "yaw_deg": null,
+        "tool": "jaw",
+        "event": "no_depth"
+      }
+    ],
+    "transfers": [],
+    "approved": true,
+    "trace": "no_depth > handoff",
+    "retries": 0,
+    "moves": 0,
+    "cycle_s": 3.0,
+    "jobs_per_h": 1200.0,
+    "inventory_commit": false
+  },
+  {
+    "sku": "E4",
+    "tier": 1,
+    "iteration": 1,
+    "task": "outbound_pick",
+    "category": 5,
+    "attempts": [
+      {
+        "route": "no_depth",
+        "yaw_deg": 0,
+        "tool": "jaw",
+        "event": "no_depth"
+      }
+    ],
+    "transfers": [],
+    "approved": false,
+    "trace": "no_depth > handoff",
+    "retries": 0,
+    "moves": 0,
+    "cycle_s": 3.0,
+    "jobs_per_h": 1200.0,
+    "inventory_commit": false
+  },
+  {
+    "sku": "E5",
+    "tier": 2,
+    "iteration": 1,
+    "task": "outbound_pick",
+    "category": 5,
+    "attempts": [
+      {
+        "route": "no_depth",
+        "yaw_deg": null,
+        "tool": "jaw",
+        "event": "no_depth"
+      }
+    ],
+    "transfers": [],
+    "approved": false,
+    "trace": "no_depth > handoff",
+    "retries": 0,
+    "moves": 0,
+    "cycle_s": 3.0,
+    "jobs_per_h": 1200.0,
+    "inventory_commit": false
+  },
+  {
+    "sku": "A1",
+    "tier": 1,
+    "iteration": 2,
+    "task": "outbound_pick",
+    "category": 1,
+    "attempts": [
+      {
+        "route": "RGB-D point cloud",
+        "yaw_deg": 0,
+        "tool": "jaw",
+        "event": "confirmed"
+      }
+    ],
+    "transfers": [
+      {
+        "order_id": "A1",
+        "kind": "outbound_pick",
+        "sku": "A1",
+        "source": "rack-1",
+        "destination": "order"
+      }
+    ],
+    "approved": false,
+    "trace": "confirmed",
+    "retries": 0,
+    "moves": 0,
+    "cycle_s": 3.0,
+    "jobs_per_h": 1200.0,
+    "inventory_commit": true
+  },
+  {
+    "sku": "A2",
+    "tier": 2,
+    "iteration": 2,
+    "task": "outbound_pick",
+    "category": 1,
+    "attempts": [
+      {
+        "route": "RGB-D point cloud",
+        "yaw_deg": 0,
+        "tool": "jaw",
+        "event": "confirmed"
+      }
+    ],
+    "transfers": [
+      {
+        "order_id": "A2",
+        "kind": "outbound_pick",
+        "sku": "A2",
+        "source": "rack-2",
+        "destination": "order"
+      }
+    ],
+    "approved": false,
+    "trace": "confirmed",
+    "retries": 0,
+    "moves": 0,
+    "cycle_s": 3.0,
+    "jobs_per_h": 1200.0,
+    "inventory_commit": true
+  },
+  {
+    "sku": "A3",
+    "tier": 3,
+    "iteration": 2,
+    "task": "outbound_pick",
+    "category": 1,
+    "attempts": [
+      {
+        "route": "RGB-D point cloud",
+        "yaw_deg": -30,
+        "tool": "jaw",
+        "event": "confirmed"
+      }
+    ],
+    "transfers": [
+      {
+        "order_id": "A3",
+        "kind": "outbound_pick",
+        "sku": "A3",
+        "source": "rack-3",
+        "destination": "order"
+      }
+    ],
+    "approved": false,
+    "trace": "confirmed",
+    "retries": 0,
+    "moves": 0,
+    "cycle_s": 3.0,
+    "jobs_per_h": 1200.0,
+    "inventory_commit": true
+  },
+  {
+    "sku": "A4",
+    "tier": 2,
+    "iteration": 2,
+    "task": "outbound_pick",
+    "category": 1,
+    "attempts": [
+      {
+        "route": "RGB-D point cloud",
+        "yaw_deg": 0,
+        "tool": "jaw",
+        "event": "slip"
+      }
+    ],
+    "transfers": [],
+    "approved": false,
+    "trace": "slip > handoff",
+    "retries": 0,
+    "moves": 0,
+    "cycle_s": 3.0,
+    "jobs_per_h": 1200.0,
+    "inventory_commit": false
+  },
+  {
+    "sku": "A5",
+    "tier": 1,
+    "iteration": 2,
+    "task": "outbound_pick",
+    "category": 1,
+    "attempts": [
+      {
+        "route": "RGB-D point cloud",
+        "yaw_deg": null,
+        "tool": "jaw",
+        "event": "no_contact"
+      }
+    ],
+    "transfers": [],
+    "approved": true,
+    "trace": "no_contact > handoff",
+    "retries": 0,
+    "moves": 0,
+    "cycle_s": 3.0,
+    "jobs_per_h": 1200.0,
+    "inventory_commit": false
+  },
+  {
+    "sku": "B1",
+    "tier": 2,
+    "iteration": 2,
+    "task": "outbound_pick",
+    "category": 2,
+    "attempts": [
+      {
+        "route": "RGB-D point cloud",
+        "yaw_deg": 0,
+        "tool": "jaw",
+        "event": "confirmed"
+      }
+    ],
+    "transfers": [
+      {
+        "order_id": "B1",
+        "kind": "outbound_pick",
+        "sku": "B1",
+        "source": "rack-2",
+        "destination": "order"
+      }
+    ],
+    "approved": false,
+    "trace": "confirmed",
+    "retries": 0,
+    "moves": 0,
+    "cycle_s": 3.0,
+    "jobs_per_h": 1200.0,
+    "inventory_commit": true
+  },
+  {
+    "sku": "B2",
+    "tier": 3,
+    "iteration": 2,
+    "task": "outbound_pick",
+    "category": 2,
+    "attempts": [
+      {
+        "route": "RGB-D point cloud",
+        "yaw_deg": -30,
+        "tool": "jaw",
+        "event": "confirmed"
+      }
+    ],
+    "transfers": [
+      {
+        "order_id": "B2",
+        "kind": "outbound_pick",
+        "sku": "B2",
+        "source": "rack-3",
+        "destination": "order"
+      }
+    ],
+    "approved": false,
+    "trace": "confirmed",
+    "retries": 0,
+    "moves": 0,
+    "cycle_s": 3.0,
+    "jobs_per_h": 1200.0,
+    "inventory_commit": true
+  },
+  {
+    "sku": "B3",
+    "tier": 1,
+    "iteration": 2,
+    "task": "outbound_pick",
+    "category": 2,
+    "attempts": [
+      {
+        "route": "RGB + stereo-IR reconstruction",
+        "yaw_deg": -30,
+        "tool": "jaw",
+        "event": "confirmed"
+      }
+    ],
+    "transfers": [
+      {
+        "order_id": "B3",
+        "kind": "outbound_pick",
+        "sku": "B3",
+        "source": "rack-1",
+        "destination": "order"
+      }
+    ],
+    "approved": false,
+    "trace": "confirmed",
+    "retries": 0,
+    "moves": 0,
+    "cycle_s": 3.0,
+    "jobs_per_h": 1200.0,
+    "inventory_commit": true
+  },
+  {
+    "sku": "B4",
+    "tier": 2,
+    "iteration": 2,
+    "task": "outbound_pick",
+    "category": 2,
+    "attempts": [
+      {
+        "route": "RGB-D point cloud",
+        "yaw_deg": 0,
+        "tool": "jaw",
+        "event": "no_contact"
+      }
+    ],
+    "transfers": [],
+    "approved": false,
+    "trace": "no_contact > handoff",
+    "retries": 0,
+    "moves": 0,
+    "cycle_s": 3.0,
+    "jobs_per_h": 1200.0,
+    "inventory_commit": false
+  },
+  {
+    "sku": "B5",
+    "tier": 3,
+    "iteration": 2,
+    "task": "outbound_pick",
+    "category": 2,
+    "attempts": [
+      {
+        "route": "RGB-D point cloud",
+        "yaw_deg": 0,
+        "tool": "jaw",
+        "event": "no_contact"
+      }
+    ],
+    "transfers": [],
+    "approved": false,
+    "trace": "no_contact > handoff",
+    "retries": 0,
+    "moves": 0,
+    "cycle_s": 3.0,
+    "jobs_per_h": 1200.0,
+    "inventory_commit": false
+  },
+  {
+    "sku": "C1",
+    "tier": 1,
+    "iteration": 2,
+    "task": "outbound_pick",
+    "category": 3,
+    "attempts": [
+      {
+        "route": "RGB-D point cloud",
+        "yaw_deg": 0,
+        "tool": "jaw",
+        "event": "no_contact"
+      }
+    ],
+    "transfers": [],
+    "approved": false,
+    "trace": "no_contact > handoff",
+    "retries": 0,
+    "moves": 0,
+    "cycle_s": 3.0,
+    "jobs_per_h": 1200.0,
+    "inventory_commit": false
+  },
+  {
+    "sku": "C2",
+    "tier": 2,
+    "iteration": 2,
+    "task": "outbound_pick",
+    "category": 3,
+    "attempts": [
+      {
+        "route": "RGB-D point cloud",
+        "yaw_deg": -30,
+        "tool": "jaw",
+        "event": "no_contact"
+      }
+    ],
+    "transfers": [],
+    "approved": false,
+    "trace": "no_contact > handoff",
+    "retries": 0,
+    "moves": 0,
+    "cycle_s": 3.0,
+    "jobs_per_h": 1200.0,
+    "inventory_commit": false
+  },
+  {
+    "sku": "C3",
+    "tier": 3,
+    "iteration": 2,
+    "task": "outbound_pick",
+    "category": 3,
+    "attempts": [
+      {
+        "route": "RGB-D point cloud",
+        "yaw_deg": null,
+        "tool": "jaw",
+        "event": "no_contact"
+      }
+    ],
+    "transfers": [],
+    "approved": true,
+    "trace": "no_contact > handoff",
+    "retries": 0,
+    "moves": 0,
+    "cycle_s": 3.0,
+    "jobs_per_h": 1200.0,
+    "inventory_commit": false
+  },
+  {
+    "sku": "C4",
+    "tier": 1,
+    "iteration": 2,
+    "task": "outbound_pick",
+    "category": 3,
+    "attempts": [
+      {
+        "route": "RGB-D point cloud",
+        "yaw_deg": 0,
+        "tool": "jaw",
+        "event": "no_contact"
+      }
+    ],
+    "transfers": [],
+    "approved": false,
+    "trace": "no_contact > handoff",
+    "retries": 0,
+    "moves": 0,
+    "cycle_s": 3.0,
+    "jobs_per_h": 1200.0,
+    "inventory_commit": false
+  },
+  {
+    "sku": "C5",
+    "tier": 2,
+    "iteration": 2,
+    "task": "outbound_pick",
+    "category": 3,
+    "attempts": [
+      {
+        "route": "RGB-D point cloud",
+        "yaw_deg": 0,
+        "tool": "jaw",
+        "event": "no_contact"
+      }
+    ],
+    "transfers": [],
+    "approved": false,
+    "trace": "no_contact > handoff",
+    "retries": 0,
+    "moves": 0,
+    "cycle_s": 3.0,
+    "jobs_per_h": 1200.0,
+    "inventory_commit": false
+  },
+  {
+    "sku": "D1",
+    "tier": 3,
+    "iteration": 2,
+    "task": "outbound_pick",
+    "category": 4,
+    "attempts": [
+      {
+        "route": "RGB + stereo-IR reconstruction",
+        "yaw_deg": 0,
+        "tool": "jaw",
+        "event": "confirmed"
+      }
+    ],
+    "transfers": [
+      {
+        "order_id": "D1",
+        "kind": "outbound_pick",
+        "sku": "D1",
+        "source": "rack-3",
+        "destination": "order"
+      }
+    ],
+    "approved": false,
+    "trace": "confirmed",
+    "retries": 0,
+    "moves": 0,
+    "cycle_s": 3.0,
+    "jobs_per_h": 1200.0,
+    "inventory_commit": true
+  },
+  {
+    "sku": "D2",
+    "tier": 1,
+    "iteration": 2,
+    "task": "outbound_pick",
+    "category": 4,
+    "attempts": [
+      {
+        "route": "RGB + stereo-IR reconstruction",
+        "yaw_deg": -30,
+        "tool": "jaw",
+        "event": "confirmed"
+      }
+    ],
+    "transfers": [
+      {
+        "order_id": "D2",
+        "kind": "outbound_pick",
+        "sku": "D2",
+        "source": "rack-1",
+        "destination": "order"
+      }
+    ],
+    "approved": false,
+    "trace": "confirmed",
+    "retries": 0,
+    "moves": 0,
+    "cycle_s": 3.0,
+    "jobs_per_h": 1200.0,
+    "inventory_commit": true
+  },
+  {
+    "sku": "D3",
+    "tier": 2,
+    "iteration": 2,
+    "task": "outbound_pick",
+    "category": 4,
+    "attempts": [
+      {
+        "route": "RGB + stereo-IR reconstruction",
+        "yaw_deg": 0,
+        "tool": "jaw",
+        "event": "no_contact"
+      }
+    ],
+    "transfers": [],
+    "approved": false,
+    "trace": "no_contact > handoff",
+    "retries": 0,
+    "moves": 0,
+    "cycle_s": 3.0,
+    "jobs_per_h": 1200.0,
+    "inventory_commit": false
+  },
+  {
+    "sku": "D4",
+    "tier": 3,
+    "iteration": 2,
+    "task": "outbound_pick",
+    "category": 4,
+    "attempts": [
+      {
+        "route": "re-image",
+        "yaw_deg": 0,
+        "tool": "jaw",
+        "event": "re-image"
+      }
+    ],
+    "transfers": [],
+    "approved": false,
+    "trace": "re-image > handoff",
+    "retries": 0,
+    "moves": 0,
+    "cycle_s": 3.0,
+    "jobs_per_h": 1200.0,
+    "inventory_commit": false
+  },
+  {
+    "sku": "D5",
+    "tier": 4,
+    "iteration": 2,
+    "task": "outbound_pick",
+    "category": 4,
+    "attempts": [
+      {
+        "route": "RGB + stereo-IR reconstruction",
+        "yaw_deg": null,
+        "tool": "jaw",
+        "event": "no_path"
+      }
+    ],
+    "transfers": [],
+    "approved": false,
+    "trace": "no_path > handoff",
+    "retries": 0,
+    "moves": 0,
+    "cycle_s": 3.0,
+    "jobs_per_h": 1200.0,
+    "inventory_commit": false
+  },
+  {
+    "sku": "E1",
+    "tier": 1,
+    "iteration": 2,
+    "task": "outbound_pick",
+    "category": 5,
+    "attempts": [
+      {
+        "route": "RGB + stereo-IR reconstruction",
+        "yaw_deg": 0,
+        "tool": "jaw",
+        "event": "confirmed"
+      }
+    ],
+    "transfers": [
+      {
+        "order_id": "E1",
+        "kind": "outbound_pick",
+        "sku": "E1",
+        "source": "rack-1",
+        "destination": "order"
+      }
+    ],
+    "approved": false,
+    "trace": "confirmed",
+    "retries": 0,
+    "moves": 0,
+    "cycle_s": 3.0,
+    "jobs_per_h": 1200.0,
+    "inventory_commit": true
+  },
+  {
+    "sku": "E2",
+    "tier": 3,
+    "iteration": 2,
+    "task": "outbound_pick",
+    "category": 5,
+    "attempts": [
+      {
+        "route": "RGB + stereo-IR reconstruction",
+        "yaw_deg": 0,
+        "tool": "jaw",
+        "event": "no_contact"
+      }
+    ],
+    "transfers": [],
+    "approved": false,
+    "trace": "no_contact > handoff",
+    "retries": 0,
+    "moves": 0,
+    "cycle_s": 3.0,
+    "jobs_per_h": 1200.0,
+    "inventory_commit": false
+  },
+  {
+    "sku": "E3",
+    "tier": 2,
+    "iteration": 2,
+    "task": "outbound_pick",
+    "category": 5,
+    "attempts": [
+      {
+        "route": "RGB + stereo-IR reconstruction",
+        "yaw_deg": null,
+        "tool": "jaw",
+        "event": "no_contact"
+      }
+    ],
+    "transfers": [],
+    "approved": true,
+    "trace": "no_contact > handoff",
+    "retries": 0,
+    "moves": 0,
+    "cycle_s": 3.0,
+    "jobs_per_h": 1200.0,
+    "inventory_commit": false
+  },
+  {
+    "sku": "E4",
+    "tier": 1,
+    "iteration": 2,
+    "task": "outbound_pick",
+    "category": 5,
+    "attempts": [
+      {
+        "route": "re-image",
+        "yaw_deg": 0,
+        "tool": "jaw",
+        "event": "re-image"
+      }
+    ],
+    "transfers": [],
+    "approved": false,
+    "trace": "re-image > handoff",
+    "retries": 0,
+    "moves": 0,
+    "cycle_s": 3.0,
+    "jobs_per_h": 1200.0,
+    "inventory_commit": false
+  },
+  {
+    "sku": "E5",
+    "tier": 2,
+    "iteration": 2,
+    "task": "outbound_pick",
+    "category": 5,
+    "attempts": [
+      {
+        "route": "RGB + stereo-IR reconstruction",
+        "yaw_deg": null,
+        "tool": "jaw",
+        "event": "no_contact"
+      }
+    ],
+    "transfers": [],
+    "approved": false,
+    "trace": "no_contact > handoff",
+    "retries": 0,
+    "moves": 0,
+    "cycle_s": 3.0,
+    "jobs_per_h": 1200.0,
+    "inventory_commit": false
+  },
+  {
+    "sku": "A1",
+    "tier": 1,
+    "iteration": 3,
+    "task": "outbound_pick",
+    "category": 1,
+    "attempts": [
+      {
+        "route": "RGB-D point cloud",
+        "yaw_deg": 0,
+        "tool": "jaw",
+        "event": "confirmed"
+      }
+    ],
+    "transfers": [
+      {
+        "order_id": "A1",
+        "kind": "outbound_pick",
+        "sku": "A1",
+        "source": "rack-1",
+        "destination": "order"
+      }
+    ],
+    "approved": false,
+    "trace": "confirmed",
+    "retries": 0,
+    "moves": 0,
+    "cycle_s": 3.0,
+    "jobs_per_h": 1200.0,
+    "inventory_commit": true
+  },
+  {
+    "sku": "A2",
+    "tier": 2,
+    "iteration": 3,
+    "task": "outbound_pick",
+    "category": 1,
+    "attempts": [
+      {
+        "route": "RGB-D point cloud",
+        "yaw_deg": 0,
+        "tool": "jaw",
+        "event": "confirmed"
+      }
+    ],
+    "transfers": [
+      {
+        "order_id": "A2",
+        "kind": "outbound_pick",
+        "sku": "A2",
+        "source": "rack-2",
+        "destination": "order"
+      }
+    ],
+    "approved": false,
+    "trace": "confirmed",
+    "retries": 0,
+    "moves": 0,
+    "cycle_s": 3.0,
+    "jobs_per_h": 1200.0,
+    "inventory_commit": true
+  },
+  {
+    "sku": "A3",
+    "tier": 3,
+    "iteration": 3,
+    "task": "outbound_pick",
+    "category": 1,
+    "attempts": [
+      {
+        "route": "RGB-D point cloud",
+        "yaw_deg": -30,
+        "tool": "jaw",
+        "event": "confirmed"
+      }
+    ],
+    "transfers": [
+      {
+        "order_id": "A3",
+        "kind": "outbound_pick",
+        "sku": "A3",
+        "source": "rack-3",
+        "destination": "order"
+      }
+    ],
+    "approved": false,
+    "trace": "confirmed",
+    "retries": 0,
+    "moves": 0,
+    "cycle_s": 3.0,
+    "jobs_per_h": 1200.0,
+    "inventory_commit": true
+  },
+  {
+    "sku": "A4",
+    "tier": 2,
+    "iteration": 3,
+    "task": "outbound_pick",
+    "category": 1,
+    "attempts": [
+      {
+        "route": "RGB-D point cloud",
+        "yaw_deg": 0,
+        "tool": "jaw",
+        "event": "slip"
+      }
+    ],
+    "transfers": [],
+    "approved": false,
+    "trace": "slip > handoff",
+    "retries": 0,
+    "moves": 0,
+    "cycle_s": 3.0,
+    "jobs_per_h": 1200.0,
+    "inventory_commit": false
+  },
+  {
+    "sku": "A5",
+    "tier": 1,
+    "iteration": 3,
+    "task": "outbound_pick",
+    "category": 1,
+    "attempts": [
+      {
+        "route": "RGB-D point cloud",
+        "yaw_deg": null,
+        "tool": "suction",
+        "event": "blocked"
+      }
+    ],
+    "transfers": [],
+    "approved": true,
+    "trace": "blocked > handoff",
+    "retries": 0,
+    "moves": 0,
+    "cycle_s": 3.0,
+    "jobs_per_h": 1200.0,
+    "inventory_commit": false
+  },
+  {
+    "sku": "B1",
+    "tier": 2,
+    "iteration": 3,
+    "task": "outbound_pick",
+    "category": 2,
+    "attempts": [
+      {
+        "route": "RGB-D point cloud",
+        "yaw_deg": 0,
+        "tool": "jaw",
+        "event": "confirmed"
+      }
+    ],
+    "transfers": [
+      {
+        "order_id": "B1",
+        "kind": "outbound_pick",
+        "sku": "B1",
+        "source": "rack-2",
+        "destination": "order"
+      }
+    ],
+    "approved": false,
+    "trace": "confirmed",
+    "retries": 0,
+    "moves": 0,
+    "cycle_s": 3.0,
+    "jobs_per_h": 1200.0,
+    "inventory_commit": true
+  },
+  {
+    "sku": "B2",
+    "tier": 3,
+    "iteration": 3,
+    "task": "outbound_pick",
+    "category": 2,
+    "attempts": [
+      {
+        "route": "RGB-D point cloud",
+        "yaw_deg": -30,
+        "tool": "jaw",
+        "event": "confirmed"
+      }
+    ],
+    "transfers": [
+      {
+        "order_id": "B2",
+        "kind": "outbound_pick",
+        "sku": "B2",
+        "source": "rack-3",
+        "destination": "order"
+      }
+    ],
+    "approved": false,
+    "trace": "confirmed",
+    "retries": 0,
+    "moves": 0,
+    "cycle_s": 3.0,
+    "jobs_per_h": 1200.0,
+    "inventory_commit": true
+  },
+  {
+    "sku": "B3",
+    "tier": 1,
+    "iteration": 3,
+    "task": "outbound_pick",
+    "category": 2,
+    "attempts": [
+      {
+        "route": "RGB + stereo-IR reconstruction",
+        "yaw_deg": -30,
+        "tool": "jaw",
+        "event": "confirmed"
+      }
+    ],
+    "transfers": [
+      {
+        "order_id": "B3",
+        "kind": "outbound_pick",
+        "sku": "B3",
+        "source": "rack-1",
+        "destination": "order"
+      }
+    ],
+    "approved": false,
+    "trace": "confirmed",
+    "retries": 0,
+    "moves": 0,
+    "cycle_s": 3.0,
+    "jobs_per_h": 1200.0,
+    "inventory_commit": true
+  },
+  {
+    "sku": "B4",
+    "tier": 2,
+    "iteration": 3,
+    "task": "outbound_pick",
+    "category": 2,
+    "attempts": [
+      {
+        "route": "RGB-D point cloud",
+        "yaw_deg": 0,
+        "tool": "suction",
+        "event": "confirmed"
+      }
+    ],
+    "transfers": [
+      {
+        "order_id": "B4",
+        "kind": "outbound_pick",
+        "sku": "B4",
+        "source": "rack-2",
+        "destination": "order"
+      }
+    ],
+    "approved": false,
+    "trace": "confirmed",
+    "retries": 0,
+    "moves": 0,
+    "cycle_s": 3.0,
+    "jobs_per_h": 1200.0,
+    "inventory_commit": true
+  },
+  {
+    "sku": "B5",
+    "tier": 3,
+    "iteration": 3,
+    "task": "outbound_pick",
+    "category": 2,
+    "attempts": [
+      {
+        "route": "RGB-D point cloud",
+        "yaw_deg": 0,
+        "tool": "hold",
+        "event": "no_contact"
+      }
+    ],
+    "transfers": [],
+    "approved": false,
+    "trace": "no_contact > handoff",
+    "retries": 0,
+    "moves": 0,
+    "cycle_s": 3.0,
+    "jobs_per_h": 1200.0,
+    "inventory_commit": false
+  },
+  {
+    "sku": "C1",
+    "tier": 1,
+    "iteration": 3,
+    "task": "outbound_pick",
+    "category": 3,
+    "attempts": [
+      {
+        "route": "RGB-D point cloud",
+        "yaw_deg": 0,
+        "tool": "suction",
+        "event": "confirmed"
+      }
+    ],
+    "transfers": [
+      {
+        "order_id": "C1",
+        "kind": "outbound_pick",
+        "sku": "C1",
+        "source": "rack-1",
+        "destination": "order"
+      }
+    ],
+    "approved": false,
+    "trace": "confirmed",
+    "retries": 0,
+    "moves": 0,
+    "cycle_s": 3.0,
+    "jobs_per_h": 1200.0,
+    "inventory_commit": true
+  },
+  {
+    "sku": "C2",
+    "tier": 2,
+    "iteration": 3,
+    "task": "outbound_pick",
+    "category": 3,
+    "attempts": [
+      {
+        "route": "RGB-D point cloud",
+        "yaw_deg": -30,
+        "tool": "suction",
+        "event": "confirmed"
+      }
+    ],
+    "transfers": [
+      {
+        "order_id": "C2",
+        "kind": "outbound_pick",
+        "sku": "C2",
+        "source": "rack-2",
+        "destination": "order"
+      }
+    ],
+    "approved": false,
+    "trace": "confirmed",
+    "retries": 0,
+    "moves": 0,
+    "cycle_s": 3.0,
+    "jobs_per_h": 1200.0,
+    "inventory_commit": true
+  },
+  {
+    "sku": "C3",
+    "tier": 3,
+    "iteration": 3,
+    "task": "outbound_pick",
+    "category": 3,
+    "attempts": [
+      {
+        "route": "RGB-D point cloud",
+        "yaw_deg": null,
+        "tool": "suction",
+        "event": "blocked"
+      }
+    ],
+    "transfers": [],
+    "approved": true,
+    "trace": "blocked > handoff",
+    "retries": 0,
+    "moves": 0,
+    "cycle_s": 3.0,
+    "jobs_per_h": 1200.0,
+    "inventory_commit": false
+  },
+  {
+    "sku": "C4",
+    "tier": 1,
+    "iteration": 3,
+    "task": "outbound_pick",
+    "category": 3,
+    "attempts": [
+      {
+        "route": "RGB-D point cloud",
+        "yaw_deg": 0,
+        "tool": "suction",
+        "event": "vacuum_loss"
+      }
+    ],
+    "transfers": [],
+    "approved": false,
+    "trace": "vacuum_loss > handoff",
+    "retries": 0,
+    "moves": 0,
+    "cycle_s": 3.0,
+    "jobs_per_h": 1200.0,
+    "inventory_commit": false
+  },
+  {
+    "sku": "C5",
+    "tier": 2,
+    "iteration": 3,
+    "task": "outbound_pick",
+    "category": 3,
+    "attempts": [
+      {
+        "route": "RGB-D point cloud",
+        "yaw_deg": 0,
+        "tool": "hold",
+        "event": "no_contact"
+      }
+    ],
+    "transfers": [],
+    "approved": false,
+    "trace": "no_contact > handoff",
+    "retries": 0,
+    "moves": 0,
+    "cycle_s": 3.0,
+    "jobs_per_h": 1200.0,
+    "inventory_commit": false
+  },
+  {
+    "sku": "D1",
+    "tier": 3,
+    "iteration": 3,
+    "task": "outbound_pick",
+    "category": 4,
+    "attempts": [
+      {
+        "route": "RGB + stereo-IR reconstruction",
+        "yaw_deg": 0,
+        "tool": "jaw",
+        "event": "confirmed"
+      }
+    ],
+    "transfers": [
+      {
+        "order_id": "D1",
+        "kind": "outbound_pick",
+        "sku": "D1",
+        "source": "rack-3",
+        "destination": "order"
+      }
+    ],
+    "approved": false,
+    "trace": "confirmed",
+    "retries": 0,
+    "moves": 0,
+    "cycle_s": 3.0,
+    "jobs_per_h": 1200.0,
+    "inventory_commit": true
+  },
+  {
+    "sku": "D2",
+    "tier": 1,
+    "iteration": 3,
+    "task": "outbound_pick",
+    "category": 4,
+    "attempts": [
+      {
+        "route": "RGB + stereo-IR reconstruction",
+        "yaw_deg": -30,
+        "tool": "jaw",
+        "event": "confirmed"
+      }
+    ],
+    "transfers": [
+      {
+        "order_id": "D2",
+        "kind": "outbound_pick",
+        "sku": "D2",
+        "source": "rack-1",
+        "destination": "order"
+      }
+    ],
+    "approved": false,
+    "trace": "confirmed",
+    "retries": 0,
+    "moves": 0,
+    "cycle_s": 3.0,
+    "jobs_per_h": 1200.0,
+    "inventory_commit": true
+  },
+  {
+    "sku": "D3",
+    "tier": 2,
+    "iteration": 3,
+    "task": "outbound_pick",
+    "category": 4,
+    "attempts": [
+      {
+        "route": "RGB + stereo-IR reconstruction",
+        "yaw_deg": 0,
+        "tool": "suction",
+        "event": "confirmed"
+      }
+    ],
+    "transfers": [
+      {
+        "order_id": "D3",
+        "kind": "outbound_pick",
+        "sku": "D3",
+        "source": "rack-2",
+        "destination": "order"
+      }
+    ],
+    "approved": false,
+    "trace": "confirmed",
+    "retries": 0,
+    "moves": 0,
+    "cycle_s": 3.0,
+    "jobs_per_h": 1200.0,
+    "inventory_commit": true
+  },
+  {
+    "sku": "D4",
+    "tier": 3,
+    "iteration": 3,
+    "task": "outbound_pick",
+    "category": 4,
+    "attempts": [
+      {
+        "route": "re-image",
+        "yaw_deg": 0,
+        "tool": "jaw",
+        "event": "re-image"
+      }
+    ],
+    "transfers": [],
+    "approved": false,
+    "trace": "re-image > handoff",
+    "retries": 0,
+    "moves": 0,
+    "cycle_s": 3.0,
+    "jobs_per_h": 1200.0,
+    "inventory_commit": false
+  },
+  {
+    "sku": "D5",
+    "tier": 4,
+    "iteration": 3,
+    "task": "outbound_pick",
+    "category": 4,
+    "attempts": [
+      {
+        "route": "RGB + stereo-IR reconstruction",
+        "yaw_deg": null,
+        "tool": "jaw",
+        "event": "no_path"
+      }
+    ],
+    "transfers": [],
+    "approved": false,
+    "trace": "no_path > handoff",
+    "retries": 0,
+    "moves": 0,
+    "cycle_s": 3.0,
+    "jobs_per_h": 1200.0,
+    "inventory_commit": false
+  },
+  {
+    "sku": "E1",
+    "tier": 1,
+    "iteration": 3,
+    "task": "outbound_pick",
+    "category": 5,
+    "attempts": [
+      {
+        "route": "RGB + stereo-IR reconstruction",
+        "yaw_deg": 0,
+        "tool": "jaw",
+        "event": "confirmed"
+      }
+    ],
+    "transfers": [
+      {
+        "order_id": "E1",
+        "kind": "outbound_pick",
+        "sku": "E1",
+        "source": "rack-1",
+        "destination": "order"
+      }
+    ],
+    "approved": false,
+    "trace": "confirmed",
+    "retries": 0,
+    "moves": 0,
+    "cycle_s": 3.0,
+    "jobs_per_h": 1200.0,
+    "inventory_commit": true
+  },
+  {
+    "sku": "E2",
+    "tier": 3,
+    "iteration": 3,
+    "task": "outbound_pick",
+    "category": 5,
+    "attempts": [
+      {
+        "route": "RGB + stereo-IR reconstruction",
+        "yaw_deg": 0,
+        "tool": "suction",
+        "event": "confirmed"
+      }
+    ],
+    "transfers": [
+      {
+        "order_id": "E2",
+        "kind": "outbound_pick",
+        "sku": "E2",
+        "source": "rack-3",
+        "destination": "order"
+      }
+    ],
+    "approved": false,
+    "trace": "confirmed",
+    "retries": 0,
+    "moves": 0,
+    "cycle_s": 3.0,
+    "jobs_per_h": 1200.0,
+    "inventory_commit": true
+  },
+  {
+    "sku": "E3",
+    "tier": 2,
+    "iteration": 3,
+    "task": "outbound_pick",
+    "category": 5,
+    "attempts": [
+      {
+        "route": "RGB + stereo-IR reconstruction",
+        "yaw_deg": null,
+        "tool": "suction",
+        "event": "blocked"
+      }
+    ],
+    "transfers": [],
+    "approved": true,
+    "trace": "blocked > handoff",
+    "retries": 0,
+    "moves": 0,
+    "cycle_s": 3.0,
+    "jobs_per_h": 1200.0,
+    "inventory_commit": false
+  },
+  {
+    "sku": "E4",
+    "tier": 1,
+    "iteration": 3,
+    "task": "outbound_pick",
+    "category": 5,
+    "attempts": [
+      {
+        "route": "re-image",
+        "yaw_deg": 0,
+        "tool": "jaw",
+        "event": "re-image"
+      }
+    ],
+    "transfers": [],
+    "approved": false,
+    "trace": "re-image > handoff",
+    "retries": 0,
+    "moves": 0,
+    "cycle_s": 3.0,
+    "jobs_per_h": 1200.0,
+    "inventory_commit": false
+  },
+  {
+    "sku": "E5",
+    "tier": 2,
+    "iteration": 3,
+    "task": "outbound_pick",
+    "category": 5,
+    "attempts": [
+      {
+        "route": "RGB + stereo-IR reconstruction",
+        "yaw_deg": null,
+        "tool": "suction",
+        "event": "blocked"
+      }
+    ],
+    "transfers": [],
+    "approved": false,
+    "trace": "blocked > handoff",
+    "retries": 0,
+    "moves": 0,
+    "cycle_s": 3.0,
+    "jobs_per_h": 1200.0,
+    "inventory_commit": false
+  },
+  {
+    "sku": "A1",
+    "tier": 1,
+    "iteration": 4,
+    "task": "outbound_pick",
+    "category": 1,
+    "attempts": [
+      {
+        "route": "RGB-D point cloud",
+        "yaw_deg": 0,
+        "tool": "jaw",
+        "event": "confirmed"
+      }
+    ],
+    "transfers": [
+      {
+        "order_id": "A1",
+        "kind": "outbound_pick",
+        "sku": "A1",
+        "source": "rack-1",
+        "destination": "order"
+      }
+    ],
+    "approved": false,
+    "trace": "confirmed",
+    "retries": 0,
+    "moves": 0,
+    "cycle_s": 3.0,
+    "jobs_per_h": 1200.0,
+    "inventory_commit": true
+  },
+  {
+    "sku": "A2",
+    "tier": 2,
+    "iteration": 4,
+    "task": "outbound_pick",
+    "category": 1,
+    "attempts": [
+      {
+        "route": "RGB-D point cloud",
+        "yaw_deg": 0,
+        "tool": "jaw",
+        "event": "confirmed"
+      }
+    ],
+    "transfers": [
+      {
+        "order_id": "A2",
+        "kind": "outbound_pick",
+        "sku": "A2",
+        "source": "rack-2",
+        "destination": "order"
+      }
+    ],
+    "approved": false,
+    "trace": "confirmed",
+    "retries": 0,
+    "moves": 0,
+    "cycle_s": 3.0,
+    "jobs_per_h": 1200.0,
+    "inventory_commit": true
+  },
+  {
+    "sku": "A3",
+    "tier": 3,
+    "iteration": 4,
+    "task": "outbound_pick",
+    "category": 1,
+    "attempts": [
+      {
+        "route": "RGB-D point cloud",
+        "yaw_deg": -30,
+        "tool": "jaw",
+        "event": "confirmed"
+      }
+    ],
+    "transfers": [
+      {
+        "order_id": "A3",
+        "kind": "outbound_pick",
+        "sku": "A3",
+        "source": "rack-3",
+        "destination": "order"
+      }
+    ],
+    "approved": false,
+    "trace": "confirmed",
+    "retries": 0,
+    "moves": 0,
+    "cycle_s": 3.0,
+    "jobs_per_h": 1200.0,
+    "inventory_commit": true
+  },
+  {
+    "sku": "A4",
+    "tier": 2,
+    "iteration": 4,
+    "task": "outbound_pick",
+    "category": 1,
+    "attempts": [
+      {
+        "route": "RGB-D point cloud",
+        "yaw_deg": 0,
+        "tool": "jaw",
+        "event": "slip"
+      },
+      {
+        "route": "RGB-D point cloud",
+        "yaw_deg": 0,
+        "tool": "jaw",
+        "event": "confirmed"
+      }
+    ],
+    "transfers": [
+      {
+        "order_id": "A4",
+        "kind": "outbound_pick",
+        "sku": "A4",
+        "source": "rack-2",
+        "destination": "order"
+      }
+    ],
+    "approved": false,
+    "trace": "slip > re-image > replan + retry > confirmed",
+    "retries": 1,
+    "moves": 0,
+    "cycle_s": 5.0,
+    "jobs_per_h": 720.0,
+    "inventory_commit": true
+  },
+  {
+    "sku": "A5",
+    "tier": 1,
+    "iteration": 4,
+    "task": "outbound_pick",
+    "category": 1,
+    "attempts": [
+      {
+        "route": "RGB-D point cloud",
+        "yaw_deg": null,
+        "tool": "suction",
+        "event": "blocked"
+      },
+      {
+        "route": "RGB-D point cloud",
+        "yaw_deg": 0,
+        "tool": "suction",
+        "event": "confirmed"
+      }
+    ],
+    "transfers": [
+      {
+        "order_id": "A5-move",
+        "kind": "slot_rearrange",
+        "sku": "bin",
+        "source": "rack-1-front",
+        "destination": "temporary"
+      },
+      {
+        "order_id": "A5",
+        "kind": "outbound_pick",
+        "sku": "A5",
+        "source": "rack-1",
+        "destination": "order"
+      }
+    ],
+    "approved": true,
+    "trace": "blocked > re-image > relocate + rescan > replan + retry > confirmed",
+    "retries": 1,
+    "moves": 1,
+    "cycle_s": 6.0,
+    "jobs_per_h": 600.0,
+    "inventory_commit": true
+  },
+  {
+    "sku": "B1",
+    "tier": 2,
+    "iteration": 4,
+    "task": "outbound_pick",
+    "category": 2,
+    "attempts": [
+      {
+        "route": "RGB-D point cloud",
+        "yaw_deg": 0,
+        "tool": "jaw",
+        "event": "confirmed"
+      }
+    ],
+    "transfers": [
+      {
+        "order_id": "B1",
+        "kind": "outbound_pick",
+        "sku": "B1",
+        "source": "rack-2",
+        "destination": "order"
+      }
+    ],
+    "approved": false,
+    "trace": "confirmed",
+    "retries": 0,
+    "moves": 0,
+    "cycle_s": 3.0,
+    "jobs_per_h": 1200.0,
+    "inventory_commit": true
+  },
+  {
+    "sku": "B2",
+    "tier": 3,
+    "iteration": 4,
+    "task": "outbound_pick",
+    "category": 2,
+    "attempts": [
+      {
+        "route": "RGB-D point cloud",
+        "yaw_deg": -30,
+        "tool": "jaw",
+        "event": "confirmed"
+      }
+    ],
+    "transfers": [
+      {
+        "order_id": "B2",
+        "kind": "outbound_pick",
+        "sku": "B2",
+        "source": "rack-3",
+        "destination": "order"
+      }
+    ],
+    "approved": false,
+    "trace": "confirmed",
+    "retries": 0,
+    "moves": 0,
+    "cycle_s": 3.0,
+    "jobs_per_h": 1200.0,
+    "inventory_commit": true
+  },
+  {
+    "sku": "B3",
+    "tier": 1,
+    "iteration": 4,
+    "task": "outbound_pick",
+    "category": 2,
+    "attempts": [
+      {
+        "route": "RGB + stereo-IR reconstruction",
+        "yaw_deg": -30,
+        "tool": "jaw",
+        "event": "confirmed"
+      }
+    ],
+    "transfers": [
+      {
+        "order_id": "B3",
+        "kind": "outbound_pick",
+        "sku": "B3",
+        "source": "rack-1",
+        "destination": "order"
+      }
+    ],
+    "approved": false,
+    "trace": "confirmed",
+    "retries": 0,
+    "moves": 0,
+    "cycle_s": 3.0,
+    "jobs_per_h": 1200.0,
+    "inventory_commit": true
+  },
+  {
+    "sku": "B4",
+    "tier": 2,
+    "iteration": 4,
+    "task": "outbound_pick",
+    "category": 2,
+    "attempts": [
+      {
+        "route": "RGB-D point cloud",
+        "yaw_deg": 0,
+        "tool": "suction",
+        "event": "confirmed"
+      }
+    ],
+    "transfers": [
+      {
+        "order_id": "B4",
+        "kind": "outbound_pick",
+        "sku": "B4",
+        "source": "rack-2",
+        "destination": "order"
+      }
+    ],
+    "approved": false,
+    "trace": "confirmed",
+    "retries": 0,
+    "moves": 0,
+    "cycle_s": 3.0,
+    "jobs_per_h": 1200.0,
+    "inventory_commit": true
+  },
+  {
+    "sku": "B5",
+    "tier": 3,
+    "iteration": 4,
+    "task": "outbound_pick",
+    "category": 2,
+    "attempts": [
+      {
+        "route": "RGB-D point cloud",
+        "yaw_deg": 0,
+        "tool": "hold",
+        "event": "no_contact"
+      }
+    ],
+    "transfers": [],
+    "approved": false,
+    "trace": "no_contact > handoff",
+    "retries": 0,
+    "moves": 0,
+    "cycle_s": 3.0,
+    "jobs_per_h": 1200.0,
+    "inventory_commit": false
+  },
+  {
+    "sku": "C1",
+    "tier": 1,
+    "iteration": 4,
+    "task": "outbound_pick",
+    "category": 3,
+    "attempts": [
+      {
+        "route": "RGB-D point cloud",
+        "yaw_deg": 0,
+        "tool": "suction",
+        "event": "confirmed"
+      }
+    ],
+    "transfers": [
+      {
+        "order_id": "C1",
+        "kind": "outbound_pick",
+        "sku": "C1",
+        "source": "rack-1",
+        "destination": "order"
+      }
+    ],
+    "approved": false,
+    "trace": "confirmed",
+    "retries": 0,
+    "moves": 0,
+    "cycle_s": 3.0,
+    "jobs_per_h": 1200.0,
+    "inventory_commit": true
+  },
+  {
+    "sku": "C2",
+    "tier": 2,
+    "iteration": 4,
+    "task": "outbound_pick",
+    "category": 3,
+    "attempts": [
+      {
+        "route": "RGB-D point cloud",
+        "yaw_deg": -30,
+        "tool": "suction",
+        "event": "confirmed"
+      }
+    ],
+    "transfers": [
+      {
+        "order_id": "C2",
+        "kind": "outbound_pick",
+        "sku": "C2",
+        "source": "rack-2",
+        "destination": "order"
+      }
+    ],
+    "approved": false,
+    "trace": "confirmed",
+    "retries": 0,
+    "moves": 0,
+    "cycle_s": 3.0,
+    "jobs_per_h": 1200.0,
+    "inventory_commit": true
+  },
+  {
+    "sku": "C3",
+    "tier": 3,
+    "iteration": 4,
+    "task": "outbound_pick",
+    "category": 3,
+    "attempts": [
+      {
+        "route": "RGB-D point cloud",
+        "yaw_deg": null,
+        "tool": "suction",
+        "event": "blocked"
+      },
+      {
+        "route": "RGB-D point cloud",
+        "yaw_deg": 0,
+        "tool": "suction",
+        "event": "confirmed"
+      }
+    ],
+    "transfers": [
+      {
+        "order_id": "C3-move",
+        "kind": "slot_rearrange",
+        "sku": "bin",
+        "source": "rack-3-front",
+        "destination": "temporary"
+      },
+      {
+        "order_id": "C3",
+        "kind": "outbound_pick",
+        "sku": "C3",
+        "source": "rack-3",
+        "destination": "order"
+      }
+    ],
+    "approved": true,
+    "trace": "blocked > re-image > relocate + rescan > replan + retry > confirmed",
+    "retries": 1,
+    "moves": 1,
+    "cycle_s": 6.0,
+    "jobs_per_h": 600.0,
+    "inventory_commit": true
+  },
+  {
+    "sku": "C4",
+    "tier": 1,
+    "iteration": 4,
+    "task": "outbound_pick",
+    "category": 3,
+    "attempts": [
+      {
+        "route": "RGB-D point cloud",
+        "yaw_deg": 0,
+        "tool": "suction",
+        "event": "vacuum_loss"
+      },
+      {
+        "route": "RGB-D point cloud",
+        "yaw_deg": 0,
+        "tool": "suction",
+        "event": "confirmed"
+      }
+    ],
+    "transfers": [
+      {
+        "order_id": "C4",
+        "kind": "outbound_pick",
+        "sku": "C4",
+        "source": "rack-1",
+        "destination": "order"
+      }
+    ],
+    "approved": false,
+    "trace": "vacuum_loss > re-image > replan + retry > confirmed",
+    "retries": 1,
+    "moves": 0,
+    "cycle_s": 5.0,
+    "jobs_per_h": 720.0,
+    "inventory_commit": true
+  },
+  {
+    "sku": "C5",
+    "tier": 2,
+    "iteration": 4,
+    "task": "outbound_pick",
+    "category": 3,
+    "attempts": [
+      {
+        "route": "RGB-D point cloud",
+        "yaw_deg": 0,
+        "tool": "hold",
+        "event": "no_contact"
+      }
+    ],
+    "transfers": [],
+    "approved": false,
+    "trace": "no_contact > handoff",
+    "retries": 0,
+    "moves": 0,
+    "cycle_s": 3.0,
+    "jobs_per_h": 1200.0,
+    "inventory_commit": false
+  },
+  {
+    "sku": "D1",
+    "tier": 3,
+    "iteration": 4,
+    "task": "outbound_pick",
+    "category": 4,
+    "attempts": [
+      {
+        "route": "RGB + stereo-IR reconstruction",
+        "yaw_deg": 0,
+        "tool": "jaw",
+        "event": "confirmed"
+      }
+    ],
+    "transfers": [
+      {
+        "order_id": "D1",
+        "kind": "outbound_pick",
+        "sku": "D1",
+        "source": "rack-3",
+        "destination": "order"
+      }
+    ],
+    "approved": false,
+    "trace": "confirmed",
+    "retries": 0,
+    "moves": 0,
+    "cycle_s": 3.0,
+    "jobs_per_h": 1200.0,
+    "inventory_commit": true
+  },
+  {
+    "sku": "D2",
+    "tier": 1,
+    "iteration": 4,
+    "task": "outbound_pick",
+    "category": 4,
+    "attempts": [
+      {
+        "route": "RGB + stereo-IR reconstruction",
+        "yaw_deg": -30,
+        "tool": "jaw",
+        "event": "confirmed"
+      }
+    ],
+    "transfers": [
+      {
+        "order_id": "D2",
+        "kind": "outbound_pick",
+        "sku": "D2",
+        "source": "rack-1",
+        "destination": "order"
+      }
+    ],
+    "approved": false,
+    "trace": "confirmed",
+    "retries": 0,
+    "moves": 0,
+    "cycle_s": 3.0,
+    "jobs_per_h": 1200.0,
+    "inventory_commit": true
+  },
+  {
+    "sku": "D3",
+    "tier": 2,
+    "iteration": 4,
+    "task": "outbound_pick",
+    "category": 4,
+    "attempts": [
+      {
+        "route": "RGB + stereo-IR reconstruction",
+        "yaw_deg": 0,
+        "tool": "suction",
+        "event": "confirmed"
+      }
+    ],
+    "transfers": [
+      {
+        "order_id": "D3",
+        "kind": "outbound_pick",
+        "sku": "D3",
+        "source": "rack-2",
+        "destination": "order"
+      }
+    ],
+    "approved": false,
+    "trace": "confirmed",
+    "retries": 0,
+    "moves": 0,
+    "cycle_s": 3.0,
+    "jobs_per_h": 1200.0,
+    "inventory_commit": true
+  },
+  {
+    "sku": "D4",
+    "tier": 3,
+    "iteration": 4,
+    "task": "outbound_pick",
+    "category": 4,
+    "attempts": [
+      {
+        "route": "re-image",
+        "yaw_deg": 0,
+        "tool": "jaw",
+        "event": "re-image"
+      },
+      {
+        "route": "RGB + stereo-IR reconstruction",
+        "yaw_deg": 0,
+        "tool": "jaw",
+        "event": "confirmed"
+      }
+    ],
+    "transfers": [
+      {
+        "order_id": "D4",
+        "kind": "outbound_pick",
+        "sku": "D4",
+        "source": "rack-3",
+        "destination": "order"
+      }
+    ],
+    "approved": false,
+    "trace": "re-image > replan + retry > confirmed",
+    "retries": 1,
+    "moves": 0,
+    "cycle_s": 5.0,
+    "jobs_per_h": 720.0,
+    "inventory_commit": true
+  },
+  {
+    "sku": "D5",
+    "tier": 4,
+    "iteration": 4,
+    "task": "outbound_pick",
+    "category": 4,
+    "attempts": [
+      {
+        "route": "RGB + stereo-IR reconstruction",
+        "yaw_deg": null,
+        "tool": "jaw",
+        "event": "no_path"
+      }
+    ],
+    "transfers": [],
+    "approved": false,
+    "trace": "no_path > handoff",
+    "retries": 0,
+    "moves": 0,
+    "cycle_s": 3.0,
+    "jobs_per_h": 1200.0,
+    "inventory_commit": false
+  },
+  {
+    "sku": "E1",
+    "tier": 1,
+    "iteration": 4,
+    "task": "outbound_pick",
+    "category": 5,
+    "attempts": [
+      {
+        "route": "RGB + stereo-IR reconstruction",
+        "yaw_deg": 0,
+        "tool": "jaw",
+        "event": "confirmed"
+      }
+    ],
+    "transfers": [
+      {
+        "order_id": "E1",
+        "kind": "outbound_pick",
+        "sku": "E1",
+        "source": "rack-1",
+        "destination": "order"
+      }
+    ],
+    "approved": false,
+    "trace": "confirmed",
+    "retries": 0,
+    "moves": 0,
+    "cycle_s": 3.0,
+    "jobs_per_h": 1200.0,
+    "inventory_commit": true
+  },
+  {
+    "sku": "E2",
+    "tier": 3,
+    "iteration": 4,
+    "task": "outbound_pick",
+    "category": 5,
+    "attempts": [
+      {
+        "route": "RGB + stereo-IR reconstruction",
+        "yaw_deg": 0,
+        "tool": "suction",
+        "event": "confirmed"
+      }
+    ],
+    "transfers": [
+      {
+        "order_id": "E2",
+        "kind": "outbound_pick",
+        "sku": "E2",
+        "source": "rack-3",
+        "destination": "order"
+      }
+    ],
+    "approved": false,
+    "trace": "confirmed",
+    "retries": 0,
+    "moves": 0,
+    "cycle_s": 3.0,
+    "jobs_per_h": 1200.0,
+    "inventory_commit": true
+  },
+  {
+    "sku": "E3",
+    "tier": 2,
+    "iteration": 4,
+    "task": "outbound_pick",
+    "category": 5,
+    "attempts": [
+      {
+        "route": "RGB + stereo-IR reconstruction",
+        "yaw_deg": null,
+        "tool": "suction",
+        "event": "blocked"
+      },
+      {
+        "route": "RGB + stereo-IR reconstruction",
+        "yaw_deg": 0,
+        "tool": "suction",
+        "event": "vacuum_loss"
+      },
+      {
+        "route": "RGB + stereo-IR reconstruction",
+        "yaw_deg": 0,
+        "tool": "suction",
+        "event": "confirmed"
+      }
+    ],
+    "transfers": [
+      {
+        "order_id": "E3-move",
+        "kind": "slot_rearrange",
+        "sku": "bin",
+        "source": "rack-2-front",
+        "destination": "temporary"
+      },
+      {
+        "order_id": "E3",
+        "kind": "outbound_pick",
+        "sku": "E3",
+        "source": "rack-2",
+        "destination": "order"
+      }
+    ],
+    "approved": true,
+    "trace": "blocked > re-image > relocate + rescan > replan + retry > vacuum_loss > re-image > replan + retry > confirmed",
+    "retries": 2,
+    "moves": 1,
+    "cycle_s": 8.0,
+    "jobs_per_h": 450.0,
+    "inventory_commit": true
+  },
+  {
+    "sku": "E4",
+    "tier": 1,
+    "iteration": 4,
+    "task": "outbound_pick",
+    "category": 5,
+    "attempts": [
+      {
+        "route": "re-image",
+        "yaw_deg": 0,
+        "tool": "jaw",
+        "event": "re-image"
+      },
+      {
+        "route": "RGB + stereo-IR reconstruction",
+        "yaw_deg": 0,
+        "tool": "jaw",
+        "event": "confirmed"
+      }
+    ],
+    "transfers": [
+      {
+        "order_id": "E4",
+        "kind": "outbound_pick",
+        "sku": "E4",
+        "source": "rack-1",
+        "destination": "order"
+      }
+    ],
+    "approved": false,
+    "trace": "re-image > replan + retry > confirmed",
+    "retries": 1,
+    "moves": 0,
+    "cycle_s": 5.0,
+    "jobs_per_h": 720.0,
+    "inventory_commit": true
+  },
+  {
+    "sku": "E5",
+    "tier": 2,
+    "iteration": 4,
+    "task": "outbound_pick",
+    "category": 5,
+    "attempts": [
+      {
+        "route": "RGB + stereo-IR reconstruction",
+        "yaw_deg": null,
+        "tool": "suction",
+        "event": "blocked"
+      }
+    ],
+    "transfers": [],
+    "approved": false,
+    "trace": "blocked > handoff",
+    "retries": 0,
+    "moves": 0,
+    "cycle_s": 3.0,
+    "jobs_per_h": 1200.0,
+    "inventory_commit": false
+  }
+]

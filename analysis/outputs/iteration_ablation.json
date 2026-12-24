@@ -1,0 +1,67 @@
+[
+  {
+    "iteration": 0,
+    "categories": [
+      2,
+      1,
+      0,
+      0,
+      0
+    ],
+    "completed": 3,
+    "coverage": 12.0,
+    "mean_cycle_s": 3.0
+  },
+  {
+    "iteration": 1,
+    "categories": [
+      3,
+      2,
+      0,
+      0,
+      0
+    ],
+    "completed": 5,
+    "coverage": 20.0,
+    "mean_cycle_s": 3.0
+  },
+  {
+    "iteration": 2,
+    "categories": [
+      3,
+      3,
+      0,
+      2,
+      1
+    ],
+    "completed": 9,
+    "coverage": 36.0,
+    "mean_cycle_s": 3.0
+  },
+  {
+    "iteration": 3,
+    "categories": [
+      3,
+      4,
+      2,
+      3,
+      2
+    ],
+    "completed": 14,
+    "coverage": 56.0,
+    "mean_cycle_s": 3.0
+  },
+  {
+    "iteration": 4,
+    "categories": [
+      5,
+      4,
+      4,
+      4,
+      4
+    ],
+    "completed": 21,
+    "coverage": 84.0,
+    "mean_cycle_s": 3.76
+  }
+]

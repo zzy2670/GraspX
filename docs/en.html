@@ -1,0 +1,431 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GraspX · Rack-to-arm picking and replenishment</title>
+<meta name="description" content="GraspX models a warehouse station where an automated guided vehicle (AGV) delivers an entire rack to a fixed robot arm. The workstation design and Python package cover shelf access, surface reconstruction for clear and reflective items, gripper loads and the time spent recovering from a failed pick.">
+<link rel="stylesheet" href="style.css">
+<script defer src="app.js"></script>
+</head>
+<body id="start">
+<header>
+<nav class="wrap">
+<a class="logo" href="#start">Grasp<span>X</span></a>
+<a class="nav-link" href="#iterations">Planner</a>
+<a class="nav-link" href="#reach">Design cases</a>
+<a href="#cases">CLI</a>
+<a href="https://github.com/zzy2670/GraspX">GitHub ↗</a>
+<a id="language" href="index.html" lang="zh-CN">简体中文</a>
+</nav>
+</header>
+<main class="wrap">
+<h1>GraspX · Rack-to-arm picking and replenishment</h1>
+<p>GraspX models a warehouse station where an automated guided vehicle (AGV) delivers an entire rack to a fixed robot arm. The workstation design and Python package cover shelf access, surface reconstruction for clear and reflective items, gripper loads and the time spent recovering from a failed pick.</p>
+<p><video autoplay muted loop playsinline preload="auto" controls src="media/demo_en.mp4" poster="media/hero_poster_en.png"></video></p>
+<p>The 39 design cases isolate geometry, sensing, contact and recovery decisions. A separate simulation compares the baseline and four planner revisions on the same 25 SKUs. Physical bench trials will measure slip, seal failure and cycle time.</p>
+<h2 id="station">Workstation layout and material flow</h2>
+<p>The warehouse management system splits each order into single-item requests. Each request identifies the order, SKU, variant, rack, source and destination. After docking, the station checks the rack ID and pose, then expresses the observed bay and item positions in the arm base frame.</p>
+<figure><a class="zoom" href="media/fig1_workstation_architecture_and_duplex_flow_en.png"><img alt="Fig. 1 · Fixed arm, mobile rack and transfer directions" src="media/fig1_workstation_architecture_and_duplex_flow_en.png"/></a><figcaption>Fig. 1 · Fixed arm, mobile rack and transfer directions<a href="media/fig1_workstation_architecture_and_duplex_flow_en.svg">SVG ↗</a></figcaption></figure>
+<p>The inbound buffer holds new stock and returns. The outbound area assigns a tote to each order. Temporary slots have separate addresses so that a displaced item can be located after an interruption.</p>
+<div class="scroll" tabindex="0"><table id="table-tasks">
+<thead>
+<tr>
+<th>Request</th>
+<th>Transfer</th>
+<th>Inventory after confirmation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>outbound_pick</code></td>
+<td>Source bay → order tote</td>
+<td>Debit the source and record the item in the tote</td>
+</tr>
+<tr>
+<td><code>inbound_replenish</code></td>
+<td>Inbound buffer → assigned bay</td>
+<td>Credit the destination by one</td>
+</tr>
+<tr>
+<td><code>slot_rearrange</code></td>
+<td>Source bay → new or temporary slot</td>
+<td>Transfer one unit between slots, preserving the total</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Outbound picking</h3>
+<p>Package markings, dimensions and barcodes distinguish adjacent variants. The planner checks access for the empty tool and clearance for loaded withdrawal. After a test lift, the station checks that the arm holds one item of the requested variant before moving it to the order tote.</p>
+<h3>Putaway, returns and rearrangement</h3>
+<p>Putaway starts with a check of free volume and support at the destination. The arm enters with the item and withdraws empty. A package may fit while the open fingers still strike the divider, so the placement pose must leave room for release.</p>
+<p>Once the tool clears the bay, a fresh image confirms that the item rests at the intended location. The inventory service records each order line transfer once. Before releasing the rack, the station checks temporary slots and verifies that the arm is clear.</p>
+<h2 id="iterations">Five SKU classes and four planner revisions</h2>
+<p>Each class contains five SKUs with a common handling constraint. The first letter of the identifier denotes the class. Even within a material class, width, mass, eccentricity and occlusion can change the outcome.</p>
+<div class="scroll" tabindex="0"><table id="table-classes">
+<thead>
+<tr>
+<th>Class</th>
+<th>Examples</th>
+<th>Main constraint</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A1–A5</td>
+<td>Cartons and rigid bottles or cans</td>
+<td>Jaw span and friction capacity</td>
+</tr>
+<tr>
+<td>B1–B5</td>
+<td>Irregular vessels and mugs</td>
+<td>Protrusions and off-centre contact</td>
+</tr>
+<tr>
+<td>C1–C5</td>
+<td>Flexible pouches</td>
+<td>Compression damage and creases across the seal</td>
+</tr>
+<tr>
+<td>D1–D5</td>
+<td>Specular metal or glassware</td>
+<td>Highlights disrupt depth and stereo correspondence</td>
+</tr>
+<tr>
+<td>E1–E5</td>
+<td>Clear plastic or glass containers</td>
+<td>Depth returns from behind the container</td>
+</tr>
+</tbody>
+</table></div>
+<figure><a class="zoom" href="media/fig6_sku_taxonomy_and_four_iterations_en.png"><img alt="Fig. 6 · SKU classes and completed tasks by revision" src="media/fig6_sku_taxonomy_and_four_iterations_en.png"/></a><figcaption>Fig. 6 · SKU classes and completed tasks by revision<a href="media/fig6_sku_taxonomy_and_four_iterations_en.svg">SVG ↗</a></figcaption></figure>
+<h3>Planner changes</h3>
+<p><strong>I0 · Open loop.</strong> The baseline uses RGB-D depth and one jaw grasp. A failed first attempt ends the task.</p>
+<p><strong>I1 · Clearance.</strong> The planner compares approach angles and excludes paths that intersect the front bin or the bay edges during entry or withdrawal.</p>
+<p><strong>I2 · Active stereo IR.</strong> Surface class and pixel support inside the target mask determine the source of the surface estimate.</p>
+<p><strong>I3 · Tool selection.</strong> The planner evaluates suction for wide rigid items and flexible pouches, checking each load margin separately.</p>
+<p><strong>I4 · Recovery.</strong> Incomplete observations trigger another view. A blocked path requires permission and a free temporary slot before relocation. The station locates the target again after a scene change.</p>
+<h3>Cumulative ablation on 25 SKUs</h3>
+<p>Columns A–E count completions out of five per class. Coverage uses all 25 tasks as the denominator. Each additional completion contributes four percentage points.</p>
+<div class="scroll" tabindex="0"><table id="table-ablation">
+<thead>
+<tr>
+<th>Revision</th>
+<th>A</th>
+<th>B</th>
+<th>C</th>
+<th>D</th>
+<th>E</th>
+<th>Completed</th>
+<th>Coverage</th>
+</tr>
+</thead>
+<tbody>
+<tr data-iteration="0"><td>I0</td><td>2</td><td>1</td><td>0</td><td>0</td><td>0</td><td>3/25</td><td>12%</td></tr>
+<tr data-iteration="1"><td>I1</td><td>3</td><td>2</td><td>0</td><td>0</td><td>0</td><td>5/25</td><td>20%</td></tr>
+<tr data-iteration="2"><td>I2</td><td>3</td><td>3</td><td>0</td><td>2</td><td>1</td><td>9/25</td><td>36%</td></tr>
+<tr data-iteration="3"><td>I3</td><td>3</td><td>4</td><td>2</td><td>3</td><td>2</td><td>14/25</td><td>56%</td></tr>
+<tr data-iteration="4"><td>I4</td><td>5</td><td>4</td><td>4</td><td>4</td><td>4</td><td>21/25</td><td>84%</td></tr>
+</tbody>
+</table></div>
+<p>I4 adds seven completions on A4, A5, C3, C4, D4, E3 and E4. Four tasks remain unresolved. B5 exceeds the peel limit, C5 lacks a sufficient seal, D5 sits beyond reach and E5 lacks permission to relocate the blocker.</p>
+<p>All runs use the same item locations, package parameters and scripted faults. The 84% coverage for I4 describes this synthetic set. Production success rates require physical trials.</p>
+<h2 id="reach">Shelf reach and swept clearance</h2>
+<p>The four bay centres lie at −400, 0, +400 and +800 mm relative to the shoulder. The rack face is 500 mm forward of the shoulder and the target sits 300 mm behind the face on the centreline. The opening measures 480 × 320 mm. Radial reach is limited to 950 mm.</p>
+<figure><a class="zoom" href="media/fig2_shelf_reach_and_yaw_envelope_en.png"><img alt="Fig. 2 · Radial reach and clearance past the front bin" src="media/fig2_shelf_reach_and_yaw_envelope_en.png"/></a><figcaption>Fig. 2 · Radial reach and clearance past the front bin<a href="media/fig2_shelf_reach_and_yaw_envelope_en.svg">SVG ↗</a></figcaption></figure>
+<h3>Straight-line approach</h3>
+<p>Yaw θ is measured from the rack normal. The front bin centre lies 200 mm ahead of the target. Its perpendicular distance to the tool axis is 200 sin|θ|. Clearance subtracts the 45 mm bin radius, 25 mm tool radius and 10 mm reserve.</p>
+<div class="formula">C<sub>bin</sub> = 200 sin|θ| − 45 − 25 − 10 = 200 sin|θ| − 80  (mm)</div>
+<p>Lateral displacement at the opening is 300 tan|θ|. The side margin is 205 − 300 tan|θ| and vertical clearance is 160 − 25 − 10 = 125 mm. The walls allow up to 34.35° of yaw in either direction. Clearing the bin requires at least 23.58°.</p>
+<p>The largest shoulder distance on a straight segment occurs at an endpoint. Subtract the larger of the two endpoint distances from 950 mm to obtain the radial margin. The target is farther away at all five sampled angles.</p>
+<div class="formula">C<sub>reach</sub> = 950 − √(z² + max(800², 500² + (300 tan|θ|)²))  (mm)</div>
+<h3>Twenty candidates across four tiers</h3>
+<p>Lengths are in mm and angles in degrees. Each row uses a 25 mm tool radius. The planner retains a direction only if all four clearances are nonnegative.</p>
+<div class="scroll" tabindex="0"><table id="table-reach">
+<thead>
+<tr>
+<th>Height</th>
+<th>Yaw</th>
+<th>Reach margin</th>
+<th>Side</th>
+<th>Vertical</th>
+<th>Bin gap</th>
+<th>Feasible</th>
+</tr>
+</thead>
+<tbody>
+<tr data-case="reach-1"><td>-400</td><td>-30</td><td>+55.57</td><td>+31.79</td><td>+125.00</td><td>+20.00</td><td>Yes</td></tr>
+<tr data-case="reach-2"><td>-400</td><td>-15</td><td>+55.57</td><td>+124.62</td><td>+125.00</td><td>−28.24</td><td>No</td></tr>
+<tr data-case="reach-3"><td>-400</td><td>0</td><td>+55.57</td><td>+205.00</td><td>+125.00</td><td>−80.00</td><td>No</td></tr>
+<tr data-case="reach-4"><td>-400</td><td>15</td><td>+55.57</td><td>+124.62</td><td>+125.00</td><td>−28.24</td><td>No</td></tr>
+<tr data-case="reach-5"><td>-400</td><td>30</td><td>+55.57</td><td>+31.79</td><td>+125.00</td><td>+20.00</td><td>Yes</td></tr>
+<tr data-case="reach-6"><td>0</td><td>-30</td><td>+150.00</td><td>+31.79</td><td>+125.00</td><td>+20.00</td><td>Yes</td></tr>
+<tr data-case="reach-7"><td>0</td><td>-15</td><td>+150.00</td><td>+124.62</td><td>+125.00</td><td>−28.24</td><td>No</td></tr>
+<tr data-case="reach-8"><td>0</td><td>0</td><td>+150.00</td><td>+205.00</td><td>+125.00</td><td>−80.00</td><td>No</td></tr>
+<tr data-case="reach-9"><td>0</td><td>15</td><td>+150.00</td><td>+124.62</td><td>+125.00</td><td>−28.24</td><td>No</td></tr>
+<tr data-case="reach-10"><td>0</td><td>30</td><td>+150.00</td><td>+31.79</td><td>+125.00</td><td>+20.00</td><td>Yes</td></tr>
+<tr data-case="reach-11"><td>400</td><td>-30</td><td>+55.57</td><td>+31.79</td><td>+125.00</td><td>+20.00</td><td>Yes</td></tr>
+<tr data-case="reach-12"><td>400</td><td>-15</td><td>+55.57</td><td>+124.62</td><td>+125.00</td><td>−28.24</td><td>No</td></tr>
+<tr data-case="reach-13"><td>400</td><td>0</td><td>+55.57</td><td>+205.00</td><td>+125.00</td><td>−80.00</td><td>No</td></tr>
+<tr data-case="reach-14"><td>400</td><td>15</td><td>+55.57</td><td>+124.62</td><td>+125.00</td><td>−28.24</td><td>No</td></tr>
+<tr data-case="reach-15"><td>400</td><td>30</td><td>+55.57</td><td>+31.79</td><td>+125.00</td><td>+20.00</td><td>Yes</td></tr>
+<tr data-case="reach-16"><td>800</td><td>-30</td><td>−181.37</td><td>+31.79</td><td>+125.00</td><td>+20.00</td><td>No</td></tr>
+<tr data-case="reach-17"><td>800</td><td>-15</td><td>−181.37</td><td>+124.62</td><td>+125.00</td><td>−28.24</td><td>No</td></tr>
+<tr data-case="reach-18"><td>800</td><td>0</td><td>−181.37</td><td>+205.00</td><td>+125.00</td><td>−80.00</td><td>No</td></tr>
+<tr data-case="reach-19"><td>800</td><td>15</td><td>−181.37</td><td>+124.62</td><td>+125.00</td><td>−28.24</td><td>No</td></tr>
+<tr data-case="reach-20"><td>800</td><td>30</td><td>−181.37</td><td>+31.79</td><td>+125.00</td><td>+20.00</td><td>No</td></tr>
+</tbody>
+</table></div>
+<p>The lower three tiers each admit ±30°, giving six feasible paths. The top tier requires 1,131.37 mm of reach, a deficit of 181.37 mm even with a clear approach. Raising the base changes all four relative heights and requires a new sweep.</p>
+<p>During loaded withdrawal the item can extend beyond the tool envelope. Handles and sagging pouches need a second check against the passage. Joint limits and link collisions require a full robot trajectory check.</p>
+<h2 id="routing">Surface estimation for transparent and reflective items</h2>
+<p>Both ratios use the full target mask as their denominator. Depth coverage counts pixels with a valid RGB-D return. Stereo support counts pixels with a correspondence between the left and right active infrared images.</p>
+<figure><a class="zoom" href="media/fig3_optical_routing_phase_diagram_en.png"><img alt="Fig. 3 · Routing by depth coverage and stereo support" src="media/fig3_optical_routing_phase_diagram_en.png"/></a><figcaption>Fig. 3 · Routing by depth coverage and stereo support<a href="media/fig3_optical_routing_phase_diagram_en.svg">SVG ↗</a></figcaption></figure>
+<p>For a diffuse surface with at least 80% valid depth, the planner uses the RGB-D point cloud directly. Otherwise it checks stereo support. At 70% or above, RGB contours and active stereo IR provide the surface estimate. Below that threshold the station changes illumination and captures a new view.</p>
+<h3>Five target masks</h3>
+<div class="scroll" tabindex="0"><table id="table-routing">
+<thead>
+<tr>
+<th>Surface</th>
+<th>Valid depth</th>
+<th>Stereo support</th>
+<th>Decision</th>
+</tr>
+</thead>
+<tbody>
+<tr data-case="routing-1"><td>Diffuse</td><td>90%</td><td>50%</td><td>RGB-D point cloud</td></tr>
+<tr data-case="routing-2"><td>Diffuse</td><td>60%</td><td>80%</td><td>RGB + stereo-IR reconstruction</td></tr>
+<tr data-case="routing-3"><td>Transparent</td><td>95%</td><td>80%</td><td>RGB + stereo-IR reconstruction</td></tr>
+<tr data-case="routing-4"><td>Specular</td><td>90%</td><td>75%</td><td>RGB + stereo-IR reconstruction</td></tr>
+<tr data-case="routing-5"><td>Transparent</td><td>20%</td><td>40%</td><td>re-image</td></tr>
+</tbody>
+</table></div>
+<p>In the third case, 95% of the clear container mask has valid depth. Some returns may lie behind the container. Fitting the wall to those points could drive the cup past the actual contact surface. Stereo support reaches 80%, so the planner requests stereo reconstruction.</p>
+<p>The final case needs another observation. A fresh mask and support estimate replace the previous contact geometry whenever the scene changes.</p>
+<h2 id="grasp">Contact limits for parallel jaws and vacuum cups</h2>
+<p>For a side pick, gravity acts along the contact surface and withdrawal acceleration acts normal to it. The six cases use g = 9.81 m/s², a normal acceleration of 1.0 m/s², zero vertical acceleration a and a load factor of two.</p>
+<figure><a class="zoom" href="media/fig4_jaw_vs_suction_contact_mechanics_en.png"><img alt="Fig. 4 · Jaw friction, cup seal and eccentric loading" src="media/fig4_jaw_vs_suction_contact_mechanics_en.png"/></a><figcaption>Fig. 4 · Jaw friction, cup seal and eccentric loading<a href="media/fig4_jaw_vs_suction_contact_mechanics_en.svg">SVG ↗</a></figcaption></figure>
+<h3>Rigid parts between parallel jaws</h3>
+<p>The jaws need stable opposing faces 15–85 mm apart. Each finger applies 18 N normal force. A friction coefficient of 0.5 gives 18 N of combined friction. With the factored resultant load, the jaw payload ceiling is 0.913 kg.</p>
+<div class="formula">m<sub>jaw</sub> = (2 × 0.5 × 18) / (2 √(9.81² + 1.0²))  (kg)</div>
+<p>Closing the jaws can deform a pouch and redistribute its contents. The model excludes pouches from jaw grasping. For rigid items it prefers the jaws when both tools qualify.</p>
+<h3>Cup seal, shear and peel</h3>
+<p>The Ø40 mm cup has radius R = 0.020 m. At a pressure difference Δp of 50 kPa, a continuous rim gives suction force F = Δp πR²η, where η is the effective seal fraction. Rigid items require at least 60% and pouches at least 90%. A broken rim sets effective area to zero.</p>
+<p>Suction must resist the normal pull, while friction of 0.5F must carry the vertical shear load. With offset e measured in metres, the peel check applies the load factor to the required moment.</p>
+<div class="formula">M<sub>peel</sub> = m(g + a)e,     ΔM = FR/2 − 2M<sub>peel</sub></div>
+<p>At an 80% seal the cup generates 50.27 N. For a 0.8 kg container, increasing offset from 10 to 40 mm reduces the peel margin from +0.346 to −0.125 N·m. Contact closer to the mass centre reduces the moment demand.</p>
+<p><img alt="Peel under eccentric loading and retry timing" src="media/mechanics_and_recovery_loop_en.gif"/></p>
+<h3>Six contact and wrist load cases</h3>
+<p>The wrist model uses a 100 mm lever arm and a 2.0 N·m torque limit. Peel margins refer to the cup. Wrist margins apply to both tools.</p>
+<div class="scroll" tabindex="0"><table id="table-grasp">
+<thead>
+<tr>
+<th>Item</th>
+<th>kg</th>
+<th>Width mm</th>
+<th>Seal</th>
+<th>Offset mm</th>
+<th>Peel N·m</th>
+<th>Wrist N·m</th>
+<th>Decision</th>
+</tr>
+</thead>
+<tbody>
+<tr data-case="grasp-1"><td>Carton</td><td>0.6</td><td>60</td><td>40%</td><td>10</td><td>+0.134</td><td>+0.817</td><td>jaw</td></tr>
+<tr data-case="grasp-2"><td>Clear Container</td><td>0.8</td><td>110</td><td>80%</td><td>10</td><td>+0.346</td><td>+0.422</td><td>suction</td></tr>
+<tr data-case="grasp-3"><td>Flat Pouch</td><td>0.4</td><td>65</td><td>95%</td><td>10</td><td>+0.518</td><td>+1.211</td><td>suction</td></tr>
+<tr data-case="grasp-4"><td>Creased Pouch</td><td>0.4</td><td>65</td><td>50%</td><td>10</td><td>+0.236</td><td>+1.211</td><td>hold</td></tr>
+<tr data-case="grasp-5"><td>Offset Bin</td><td>0.8</td><td>110</td><td>80%</td><td>40</td><td>−0.125</td><td>+0.422</td><td>hold</td></tr>
+<tr data-case="grasp-6"><td>Heavy Bin</td><td>1.2</td><td>110</td><td>100%</td><td>10</td><td>+0.393</td><td>−0.367</td><td>hold</td></tr>
+</tbody>
+</table></div>
+<p>The last three cases fail on seal area, peel and wrist torque respectively. Both moment margins are positive for the creased pouch, but only half of the area seals. The heavy bin exceeds the wrist limit even at full seal.</p>
+<h2 id="recovery">Recovery limits and station cycle time</h2>
+<p>Slip, lost fingertip contact or a drop in vacuum aborts transport during the test lift. The station locates the item again and replans the contact and path from the new observation. Each task allows up to two retries.</p>
+<p>A blocking item can move once, subject to approval and an available temporary slot. The station records that location and rescans the bay. A second obstruction or exhausted retry budget transfers the task to an operator. The temporary placement stays on record and the target inventory remains unchanged.</p>
+<figure><a class="zoom" href="media/fig5_bounded_recovery_and_station_throughput_en.png"><img alt="Fig. 5 · Test-lift feedback, recovery actions and equivalent rates" src="media/fig5_bounded_recovery_and_station_throughput_en.png"/></a><figcaption>Fig. 5 · Test-lift feedback, recovery actions and equivalent rates<a href="media/fig5_bounded_recovery_and_station_throughput_en.svg">SVG ↗</a></figcaption></figure>
+<h3>Eight event sequences</h3>
+<p>The base cycle takes 3.0 s. Each retry adds 2.0 s, comprising 0.5 s for imaging and planning and 1.5 s for execution. Approved relocation and rescanning add 1.0 s. Confirmation includes placement, withdrawal and visual verification.</p>
+<div class="scroll" tabindex="0"><table id="table-recovery">
+<thead>
+<tr>
+<th>Events</th>
+<th>Retries</th>
+<th>Moves</th>
+<th>Cycle s</th>
+<th>Jobs/h</th>
+<th>Target record</th>
+</tr>
+</thead>
+<tbody>
+<tr data-case="recovery-1"><td>First attempt confirmed</td><td>0</td><td>0</td><td>3.0</td><td>1,200</td><td>Updated</td></tr>
+<tr data-case="recovery-2"><td>Vacuum loss → confirmed</td><td>1</td><td>0</td><td>5.0</td><td>720</td><td>Updated</td></tr>
+<tr data-case="recovery-3"><td>Contact loss → vacuum loss → confirmed</td><td>2</td><td>0</td><td>7.0</td><td>514.3</td><td>Updated</td></tr>
+<tr data-case="recovery-4"><td>Blocked → relocate → confirmed</td><td>1</td><td>1</td><td>6.0</td><td>600</td><td>Updated</td></tr>
+<tr data-case="recovery-5"><td>Vacuum loss → blocked → relocate → confirmed</td><td>2</td><td>1</td><td>8.0</td><td>450</td><td>Updated</td></tr>
+<tr data-case="recovery-6"><td>Blocked, no permission</td><td>0</td><td>0</td><td>3.0</td><td>1,200</td><td>Handoff, unchanged</td></tr>
+<tr data-case="recovery-7"><td>Blocked again after relocation</td><td>1</td><td>1</td><td>6.0</td><td>600</td><td>Handoff, unchanged</td></tr>
+<tr data-case="recovery-8"><td>Vacuum loss three times</td><td>2</td><td>0</td><td>7.0</td><td>514.3</td><td>Handoff, unchanged</td></tr>
+</tbody>
+</table></div>
+<p>For r retries and b relocations, cycle time T = 3.0 + 2.0r + 1.0b seconds. Dividing 3,600 by T gives 1,200 jobs/h on a first-attempt success and 450 jobs/h for the 8.0 s cycle with two retries and one relocation.</p>
+<p>The equivalent rate includes handoffs. For outbound throughput, divide confirmed picks by total station hours. Timing starts when the rack is stationary and the station accepts the task. It ends at confirmation or handoff. AGV travel is timed separately.</p>
+<p>Bench targets are at least 99% task success and a mean cycle of at most 4.0 s. If one in five tasks requires a relocation, the mean relocation cost is 0.2 s. That leaves 0.8 s for recovery, or 0.4 retries per task on average.</p>
+<h2 id="economics">Simple payback for two and three shifts</h2>
+<p>The example assumes eight hours per shift, 250 days a year and a 4.0 s mean cycle. Each shift offsets one full-time position at an annual cost of £35,000. The station costs £175,000 up front and adds £15,000 in annual operating costs.</p>
+<div class="scroll" tabindex="0"><table id="table-cost">
+<thead>
+<tr>
+<th>Shifts</th>
+<th>Jobs/year</th>
+<th>Labour savings/year</th>
+<th>Net savings/year</th>
+<th>Payback</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2</td>
+<td>3,600,000</td>
+<td>£70,000</td>
+<td>£55,000</td>
+<td>3.18 years</td>
+</tr>
+<tr>
+<td>3</td>
+<td>5,400,000</td>
+<td>£105,000</td>
+<td>£90,000</td>
+<td>1.94 years</td>
+</tr>
+</tbody>
+</table></div>
+<p>Annual capacity equals scheduled hours times 900 jobs/h. Multiply the number of shifts by the fraction of a position displaced per shift and its annual cost, then subtract annual operating costs. Simple payback divides capital expenditure by net annual savings. The model returns <code>null</code> for nonpositive savings.</p>
+<p>If each of two shifts offsets only half a position, net savings fall to £20,000 and payback extends to 8.75 years. Shift count and labour offset can be varied independently.</p>
+<h2 id="cases">Case files and command-line reproduction</h2>
+<p>Run the following commands from the repository root with Python 3.10 or later. The core calculations use only the standard library.</p>
+<pre><code class="language-sh">python -m pip install -e .
+graspx verify
+graspx plan --sku E3 --tier 2
+graspx plan --sku A1 --tier 1 --task inbound_replenish
+graspx plan --sku B1 --tier 2 --task slot_rearrange
+graspx payback --shifts 2
+graspx payback --shifts 3
+graspx payback --shifts 2 --annual-labor 35000 --offset 0.5 --capex 175000 --opex 15000 --cycle 4
+</code></pre>
+<p>Tier numbers run from 1 at the bottom to 4 at the top. Omit <code>--tier</code> to use the benchmark location. Select a planner with <code>--iteration 0</code> through <code>--iteration 4</code>. The default is I4.</p>
+<h3>Execution trace for clear container E3</h3>
+<p><a href="media/demo_en.mp4"><img alt="Station animation · approach, test lift and retry" src="media/hero_walkthrough_en.gif"/></a></p>
+<p>E3 is 110 mm wide and sits on tier 2. The loaded envelope uses the larger of the tool radius and half the item width. At 30°, the empty tool clears the bin by 20 mm. With a loaded radius of 55 mm the gap falls to −10 mm, requiring relocation.</p>
+<p>After approved relocation the arm approaches at 0°. The first test lift loses vacuum. The second retry completes the transfer in a total cycle of 8.0 s. The <code>attempts</code> array reports sensing, yaw, tool and outcome. The <code>transfers</code> array records the bin move and outbound pick separately.</p>
+<h3>Results and data files</h3>
+<p>The <code>graspx verify</code> command checks 39 expected outcomes and runs five configurations on the same 25 SKUs. It writes to <code>analysis/outputs/</code> by default. Use <code>--out</code> to choose another directory.</p>
+<div class="scroll" tabindex="0"><table id="table-files">
+<thead>
+<tr>
+<th>Result</th>
+<th>Count</th>
+<th>File</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Shelf access</td>
+<td>20</td>
+<td><a href="https://github.com/zzy2670/GraspX/blob/main/analysis/outputs/reach.csv">reach.csv</a></td>
+</tr>
+<tr>
+<td>Surface routing</td>
+<td>5</td>
+<td><a href="https://github.com/zzy2670/GraspX/blob/main/analysis/outputs/routing.csv">routing.csv</a></td>
+</tr>
+<tr>
+<td>Contact loads</td>
+<td>6</td>
+<td><a href="https://github.com/zzy2670/GraspX/blob/main/analysis/outputs/grasp.csv">grasp.csv</a></td>
+</tr>
+<tr>
+<td>Recovery</td>
+<td>8</td>
+<td><a href="https://github.com/zzy2670/GraspX/blob/main/analysis/outputs/recovery.csv">recovery.csv</a></td>
+</tr>
+<tr>
+<td>All design cases</td>
+<td>39</td>
+<td><a href="https://github.com/zzy2670/GraspX/blob/main/analysis/outputs/design.json">design.json</a></td>
+</tr>
+<tr>
+<td>Class counts</td>
+<td>5</td>
+<td><a href="https://github.com/zzy2670/GraspX/blob/main/analysis/outputs/iteration_ablation.csv">iteration_ablation.csv</a></td>
+</tr>
+<tr>
+<td>Iteration summaries</td>
+<td>5</td>
+<td><a href="https://github.com/zzy2670/GraspX/blob/main/analysis/outputs/iteration_ablation.json">iteration_ablation.json</a></td>
+</tr>
+<tr>
+<td>Individual task traces</td>
+<td>125</td>
+<td><a href="https://github.com/zzy2670/GraspX/blob/main/analysis/outputs/task_traces.json">task_traces.json</a></td>
+</tr>
+</tbody>
+</table></div>
+<h3>Package and specifications</h3>
+<pre><code class="language-text">GraspX/
+├── pyproject.toml
+├── src/graspx/
+│   ├── __init__.py
+│   ├── models.py
+│   ├── kinematics.py
+│   ├── optics.py
+│   ├── mechanics.py
+│   ├── recovery.py
+│   ├── planner.py
+│   ├── economics.py
+│   ├── verification.py
+│   └── cli.py
+├── analysis/
+│   ├── shelf_kinematics.py
+│   ├── modality_routing.py
+│   ├── end_effector_envelope.py
+│   ├── run_design_verification.py
+│   └── outputs/
+├── specs/
+│   ├── SYSTEM_ARCHITECTURE.md
+│   └── REQUIREMENTS_AND_VERIFICATION_MATRIX.md
+├── scripts/
+│   ├── art/
+│   ├── build_publication_figures.py
+│   └── verify_repo.py
+├── tools/
+│   └── render_walkthrough.py
+├── tests/
+│   ├── test_design_checks.py
+│   ├── test_physics.py
+│   └── test_station.py
+├── media/
+└── docs/
+    ├── index.html
+    ├── en.html
+    └── media/
+</code></pre>
+<p>Workstation and tool parameters live in <code>models.py</code>. Edit <code>BENCHMARK</code> in <code>planner.py</code> to vary item properties or fault sequences. The original <code>analysis/run_design_verification.py</code> entry point and the CLI share the same calculations.</p>
+<h3>Tests, figures and animation builds</h3>
+<p>Media builds use NumPy, Matplotlib, Pillow, FFmpeg, Microsoft YaHei and Arial. Repository checks also need Git and ffprobe. Place the executables on PATH before running the following commands.</p>
+<pre><code class="language-sh">python -m pip install -e ".[media]"
+python analysis/run_design_verification.py
+python -m unittest discover -s tests
+python scripts/build_publication_figures.py
+python tools/render_walkthrough.py
+python scripts/verify_repo.py
+</code></pre>
+<p>The figure builder exports PNG and SVG. The animation script produces GIF and MP4 files in both languages. Each builder writes to <code>media/</code> and mirrors its output in <code>docs/media/</code>.</p>
+
+</main>
+<footer class="wrap"><a href="https://github.com/zzy2670/GraspX/blob/main/LICENSE">zzy2670 · MIT</a><a href="#start">Back to top ↑</a></footer>
+<dialog aria-label="Full figure">
+  <form method="dialog"><button>Close ×</button></form>
+  <div id="viewport"><img id="diagram" alt=""></div>
+</dialog>
+</body>
+</html>

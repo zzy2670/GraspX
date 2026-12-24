@@ -1,0 +1,428 @@
+{
+  "scope": "Illustrative engineering model",
+  "mean_station_target_s": 4,
+  "reach": [
+    {
+      "tier_mm": -400,
+      "yaw_deg": -30,
+      "cone_half_deg": 34.34609740006152,
+      "reach_mm": 55.572809000084135,
+      "side_mm": 31.794919243112275,
+      "vertical_mm": 125,
+      "blocker_mm": 19.999999999999986,
+      "feasible": true
+    },
+    {
+      "tier_mm": -400,
+      "yaw_deg": -15,
+      "cone_half_deg": 34.34609740006152,
+      "reach_mm": 55.572809000084135,
+      "side_mm": 124.6152422706632,
+      "vertical_mm": 125,
+      "blocker_mm": -28.236190979495852,
+      "feasible": false
+    },
+    {
+      "tier_mm": -400,
+      "yaw_deg": 0,
+      "cone_half_deg": 34.34609740006152,
+      "reach_mm": 55.572809000084135,
+      "side_mm": 205.0,
+      "vertical_mm": 125,
+      "blocker_mm": -80.0,
+      "feasible": false
+    },
+    {
+      "tier_mm": -400,
+      "yaw_deg": 15,
+      "cone_half_deg": 34.34609740006152,
+      "reach_mm": 55.572809000084135,
+      "side_mm": 124.6152422706632,
+      "vertical_mm": 125,
+      "blocker_mm": -28.236190979495852,
+      "feasible": false
+    },
+    {
+      "tier_mm": -400,
+      "yaw_deg": 30,
+      "cone_half_deg": 34.34609740006152,
+      "reach_mm": 55.572809000084135,
+      "side_mm": 31.794919243112275,
+      "vertical_mm": 125,
+      "blocker_mm": 19.999999999999986,
+      "feasible": true
+    },
+    {
+      "tier_mm": 0,
+      "yaw_deg": -30,
+      "cone_half_deg": 34.34609740006152,
+      "reach_mm": 150.0,
+      "side_mm": 31.794919243112275,
+      "vertical_mm": 125,
+      "blocker_mm": 19.999999999999986,
+      "feasible": true
+    },
+    {
+      "tier_mm": 0,
+      "yaw_deg": -15,
+      "cone_half_deg": 34.34609740006152,
+      "reach_mm": 150.0,
+      "side_mm": 124.6152422706632,
+      "vertical_mm": 125,
+      "blocker_mm": -28.236190979495852,
+      "feasible": false
+    },
+    {
+      "tier_mm": 0,
+      "yaw_deg": 0,
+      "cone_half_deg": 34.34609740006152,
+      "reach_mm": 150.0,
+      "side_mm": 205.0,
+      "vertical_mm": 125,
+      "blocker_mm": -80.0,
+      "feasible": false
+    },
+    {
+      "tier_mm": 0,
+      "yaw_deg": 15,
+      "cone_half_deg": 34.34609740006152,
+      "reach_mm": 150.0,
+      "side_mm": 124.6152422706632,
+      "vertical_mm": 125,
+      "blocker_mm": -28.236190979495852,
+      "feasible": false
+    },
+    {
+      "tier_mm": 0,
+      "yaw_deg": 30,
+      "cone_half_deg": 34.34609740006152,
+      "reach_mm": 150.0,
+      "side_mm": 31.794919243112275,
+      "vertical_mm": 125,
+      "blocker_mm": 19.999999999999986,
+      "feasible": true
+    },
+    {
+      "tier_mm": 400,
+      "yaw_deg": -30,
+      "cone_half_deg": 34.34609740006152,
+      "reach_mm": 55.572809000084135,
+      "side_mm": 31.794919243112275,
+      "vertical_mm": 125,
+      "blocker_mm": 19.999999999999986,
+      "feasible": true
+    },
+    {
+      "tier_mm": 400,
+      "yaw_deg": -15,
+      "cone_half_deg": 34.34609740006152,
+      "reach_mm": 55.572809000084135,
+      "side_mm": 124.6152422706632,
+      "vertical_mm": 125,
+      "blocker_mm": -28.236190979495852,
+      "feasible": false
+    },
+    {
+      "tier_mm": 400,
+      "yaw_deg": 0,
+      "cone_half_deg": 34.34609740006152,
+      "reach_mm": 55.572809000084135,
+      "side_mm": 205.0,
+      "vertical_mm": 125,
+      "blocker_mm": -80.0,
+      "feasible": false
+    },
+    {
+      "tier_mm": 400,
+      "yaw_deg": 15,
+      "cone_half_deg": 34.34609740006152,
+      "reach_mm": 55.572809000084135,
+      "side_mm": 124.6152422706632,
+      "vertical_mm": 125,
+      "blocker_mm": -28.236190979495852,
+      "feasible": false
+    },
+    {
+      "tier_mm": 400,
+      "yaw_deg": 30,
+      "cone_half_deg": 34.34609740006152,
+      "reach_mm": 55.572809000084135,
+      "side_mm": 31.794919243112275,
+      "vertical_mm": 125,
+      "blocker_mm": 19.999999999999986,
+      "feasible": true
+    },
+    {
+      "tier_mm": 800,
+      "yaw_deg": -30,
+      "cone_half_deg": 34.34609740006152,
+      "reach_mm": -181.37084989847608,
+      "side_mm": 31.794919243112275,
+      "vertical_mm": 125,
+      "blocker_mm": 19.999999999999986,
+      "feasible": false
+    },
+    {
+      "tier_mm": 800,
+      "yaw_deg": -15,
+      "cone_half_deg": 34.34609740006152,
+      "reach_mm": -181.37084989847608,
+      "side_mm": 124.6152422706632,
+      "vertical_mm": 125,
+      "blocker_mm": -28.236190979495852,
+      "feasible": false
+    },
+    {
+      "tier_mm": 800,
+      "yaw_deg": 0,
+      "cone_half_deg": 34.34609740006152,
+      "reach_mm": -181.37084989847608,
+      "side_mm": 205.0,
+      "vertical_mm": 125,
+      "blocker_mm": -80.0,
+      "feasible": false
+    },
+    {
+      "tier_mm": 800,
+      "yaw_deg": 15,
+      "cone_half_deg": 34.34609740006152,
+      "reach_mm": -181.37084989847608,
+      "side_mm": 124.6152422706632,
+      "vertical_mm": 125,
+      "blocker_mm": -28.236190979495852,
+      "feasible": false
+    },
+    {
+      "tier_mm": 800,
+      "yaw_deg": 30,
+      "cone_half_deg": 34.34609740006152,
+      "reach_mm": -181.37084989847608,
+      "side_mm": 31.794919243112275,
+      "vertical_mm": 125,
+      "blocker_mm": 19.999999999999986,
+      "feasible": false
+    }
+  ],
+  "routing": [
+    {
+      "surface": "diffuse",
+      "valid_depth": 0.9,
+      "stereo_support": 0.5,
+      "action": "RGB-D point cloud"
+    },
+    {
+      "surface": "diffuse",
+      "valid_depth": 0.6,
+      "stereo_support": 0.8,
+      "action": "RGB + stereo-IR reconstruction"
+    },
+    {
+      "surface": "transparent",
+      "valid_depth": 0.95,
+      "stereo_support": 0.8,
+      "action": "RGB + stereo-IR reconstruction"
+    },
+    {
+      "surface": "specular",
+      "valid_depth": 0.9,
+      "stereo_support": 0.75,
+      "action": "RGB + stereo-IR reconstruction"
+    },
+    {
+      "surface": "transparent",
+      "valid_depth": 0.2,
+      "stereo_support": 0.4,
+      "action": "re-image"
+    }
+  ],
+  "grasp": [
+    {
+      "item": "carton",
+      "mass_kg": 0.6,
+      "width_mm": 60,
+      "seal": 0.4,
+      "offset_mm": 10,
+      "pouch": false,
+      "area_mm2": 502.65482457436696,
+      "jaw_margin_N": 6.166995985803098,
+      "normal_margin_N": 23.93274122871835,
+      "shear_margin_N": 0.794370614359174,
+      "peel_margin_Nm": 0.13360741228718348,
+      "wrist_margin_Nm": 0.8166995985803098,
+      "jaw_kg": 0.9127014566244097,
+      "cup_kg": 0.6404877988970016,
+      "jaw_ok": true,
+      "cup_ok": false,
+      "tool": "jaw"
+    },
+    {
+      "item": "clear container",
+      "mass_kg": 0.8,
+      "width_mm": 110,
+      "seal": 0.8,
+      "offset_mm": 10,
+      "pouch": false,
+      "area_mm2": 1005.3096491487339,
+      "jaw_margin_N": 2.22266131440413,
+      "normal_margin_N": 48.665482457436696,
+      "shear_margin_N": 9.436741228718347,
+      "peel_margin_Nm": 0.34569482457436695,
+      "wrist_margin_Nm": 0.4222661314404128,
+      "jaw_kg": 0.9127014566244097,
+      "cup_kg": 1.0141127295826773,
+      "jaw_ok": false,
+      "cup_ok": true,
+      "tool": "suction"
+    },
+    {
+      "item": "flat pouch",
+      "mass_kg": 0.4,
+      "width_mm": 65,
+      "seal": 0.95,
+      "offset_mm": 10,
+      "pouch": true,
+      "area_mm2": 1193.8052083641214,
+      "jaw_margin_N": 10.111330657202064,
+      "normal_margin_N": 58.89026041820607,
+      "shear_margin_N": 21.997130209103034,
+      "peel_margin_Nm": 0.5184226041820607,
+      "wrist_margin_Nm": 1.2111330657202064,
+      "jaw_kg": 0.9127014566244097,
+      "cup_kg": 1.0141127295826773,
+      "jaw_ok": false,
+      "cup_ok": true,
+      "tool": "suction"
+    },
+    {
+      "item": "creased pouch",
+      "mass_kg": 0.4,
+      "width_mm": 65,
+      "seal": 0.5,
+      "offset_mm": 10,
+      "pouch": true,
+      "area_mm2": 628.3185307179587,
+      "jaw_margin_N": 10.111330657202064,
+      "normal_margin_N": 30.61592653589793,
+      "shear_margin_N": 7.859963267948965,
+      "peel_margin_Nm": 0.23567926535897932,
+      "wrist_margin_Nm": 1.2111330657202064,
+      "jaw_kg": 0.9127014566244097,
+      "cup_kg": 0.800609748621252,
+      "jaw_ok": false,
+      "cup_ok": false,
+      "tool": "hold"
+    },
+    {
+      "item": "offset bin",
+      "mass_kg": 0.8,
+      "width_mm": 110,
+      "seal": 0.8,
+      "offset_mm": 40,
+      "pouch": false,
+      "area_mm2": 1005.3096491487339,
+      "jaw_margin_N": 2.22266131440413,
+      "normal_margin_N": 48.665482457436696,
+      "shear_margin_N": 9.436741228718347,
+      "peel_margin_Nm": -0.12518517542563312,
+      "wrist_margin_Nm": 0.4222661314404128,
+      "jaw_kg": 0.9127014566244097,
+      "cup_kg": 0.6404877988970017,
+      "jaw_ok": false,
+      "cup_ok": false,
+      "tool": "hold"
+    },
+    {
+      "item": "heavy bin",
+      "mass_kg": 1.2,
+      "width_mm": 110,
+      "seal": 1,
+      "offset_mm": 10,
+      "pouch": false,
+      "area_mm2": 1256.6370614359173,
+      "jaw_margin_N": -5.666008028393804,
+      "normal_margin_N": 60.431853071795864,
+      "shear_margin_N": 7.871926535897931,
+      "peel_margin_Nm": 0.39287853071795864,
+      "wrist_margin_Nm": -0.36660080283938035,
+      "jaw_kg": 0.9127014566244097,
+      "cup_kg": 1.0141127295826773,
+      "jaw_ok": false,
+      "cup_ok": false,
+      "tool": "hold"
+    }
+  ],
+  "recovery": [
+    {
+      "approved": false,
+      "trace": "confirmed",
+      "retries": 0,
+      "moves": 0,
+      "cycle_s": 3.0,
+      "jobs_per_h": 1200.0,
+      "inventory_commit": true
+    },
+    {
+      "approved": false,
+      "trace": "vacuum_loss > re-image > replan + retry > confirmed",
+      "retries": 1,
+      "moves": 0,
+      "cycle_s": 5.0,
+      "jobs_per_h": 720.0,
+      "inventory_commit": true
+    },
+    {
+      "approved": false,
+      "trace": "tactile_loss > re-image > replan + retry > vacuum_loss > re-image > replan + retry > confirmed",
+      "retries": 2,
+      "moves": 0,
+      "cycle_s": 7.0,
+      "jobs_per_h": 514.2857142857143,
+      "inventory_commit": true
+    },
+    {
+      "approved": true,
+      "trace": "blocked > re-image > relocate + rescan > replan + retry > confirmed",
+      "retries": 1,
+      "moves": 1,
+      "cycle_s": 6.0,
+      "jobs_per_h": 600.0,
+      "inventory_commit": true
+    },
+    {
+      "approved": true,
+      "trace": "vacuum_loss > re-image > replan + retry > blocked > re-image > relocate + rescan > replan + retry > confirmed",
+      "retries": 2,
+      "moves": 1,
+      "cycle_s": 8.0,
+      "jobs_per_h": 450.0,
+      "inventory_commit": true
+    },
+    {
+      "approved": false,
+      "trace": "blocked > handoff",
+      "retries": 0,
+      "moves": 0,
+      "cycle_s": 3.0,
+      "jobs_per_h": 1200.0,
+      "inventory_commit": false
+    },
+    {
+      "approved": true,
+      "trace": "blocked > re-image > relocate + rescan > replan + retry > blocked > handoff",
+      "retries": 1,
+      "moves": 1,
+      "cycle_s": 6.0,
+      "jobs_per_h": 600.0,
+      "inventory_commit": false
+    },
+    {
+      "approved": false,
+      "trace": "vacuum_loss > re-image > replan + retry > vacuum_loss > re-image > replan + retry > vacuum_loss > handoff",
+      "retries": 2,
+      "moves": 0,
+      "cycle_s": 7.0,
+      "jobs_per_h": 514.2857142857143,
+      "inventory_commit": false
+    }
+  ]
+}
